@@ -84,7 +84,7 @@ ask returns a cited, verified answer
   citations: 1 faithfulness: 1.0
 evaluation produces a report
   questions: 20 recall: 1.0 citationRecall: 0.95 faithfulness: 1.0
-  stored runs: 14
+  stored runs: 1
 PASS
 ```
 
@@ -239,7 +239,7 @@ For local runs, start PostgreSQL and the embedding service with Compose, or use
 | Frontend production build | passed, 238.7 kB JS / 10.4 kB CSS | `reports/frontend-build.log` |
 | Compose stack | db, embedding, api, web healthy | `docker compose ps` |
 | Acceptance script | PASS | `reports/smoke-test.log` |
-| Evaluation | 20 questions, report generated | `reports/eval-*/report.md`, `reports/demo-eval.json` |
+| Evaluation | 20 questions, report generated | `reports/eval-<runId>.md`, `reports/demo-eval.json` |
 | Metrics endpoint | counters and timers present | `reports/metrics-sample.txt` |
 
 The 24 tests cover text handling, chunking and overlap, embeddings, RRF/reranking, sentence
