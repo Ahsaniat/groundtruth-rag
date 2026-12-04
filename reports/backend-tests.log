@@ -1,0 +1,51 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< dev.softwarefarm:groundtruth >--------------------
+[INFO] Building GroundTruth 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ groundtruth ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ groundtruth ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 25 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ groundtruth ---
+[INFO] skip non existing resourceDirectory /home/ahsan/artemis/projects/groundtruth/backend/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ groundtruth ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 6 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.3:test (default-test) @ groundtruth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.softwarefarm.groundtruth.util.TextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.291 s -- in dev.softwarefarm.groundtruth.util.TextTest
+[INFO] Running dev.softwarefarm.groundtruth.embedding.HashEmbeddingClientTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in dev.softwarefarm.groundtruth.embedding.HashEmbeddingClientTest
+[INFO] Running dev.softwarefarm.groundtruth.verify.CitationVerifierTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in dev.softwarefarm.groundtruth.verify.CitationVerifierTest
+[INFO] Running dev.softwarefarm.groundtruth.answer.ExtractiveAnswererTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in dev.softwarefarm.groundtruth.answer.ExtractiveAnswererTest
+[INFO] Running dev.softwarefarm.groundtruth.ingest.ChunkerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.027 s -- in dev.softwarefarm.groundtruth.ingest.ChunkerTest
+[INFO] Running dev.softwarefarm.groundtruth.retrieval.HybridRankerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.064 s -- in dev.softwarefarm.groundtruth.retrieval.HybridRankerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  13.961 s
+[INFO] Finished at: 2026-12-05T00:04:40+06:00
+[INFO] ------------------------------------------------------------------------
