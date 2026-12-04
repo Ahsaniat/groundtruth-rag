@@ -1,8 +1,8 @@
-groundtruth_ask_latency_seconds_count{application="groundtruth"} 102
-groundtruth_ask_latency_seconds_sum{application="groundtruth"} 2.054
-groundtruth_ask_latency_seconds_max{application="groundtruth"} 0.141
-groundtruth_ask_requests_total{application="groundtruth"} 102.0
-groundtruth_eval_runs_total{application="groundtruth"} 5.0
-groundtruth_ingest_documents_total{application="groundtruth",result="inserted"} 0.0
-groundtruth_ingest_documents_total{application="groundtruth",result="skipped"} 30.0
+groundtruth_ask_latency_seconds_count{application="groundtruth"} 42
+groundtruth_ask_latency_seconds_sum{application="groundtruth"} 1.099
+groundtruth_ask_latency_seconds_max{application="groundtruth"} 0.093
+groundtruth_ask_requests_total{application="groundtruth"} 42.0
+groundtruth_eval_runs_total{application="groundtruth"} 2.0
+groundtruth_ingest_documents_total{application="groundtruth",result="inserted"} 10.0
+groundtruth_ingest_documents_total{application="groundtruth",result="skipped"} 20.0
 groundtruth_ingest_documents_total{application="groundtruth",result="updated"} 0.0

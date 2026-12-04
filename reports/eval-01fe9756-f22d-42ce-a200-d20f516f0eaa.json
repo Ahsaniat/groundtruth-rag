@@ -1,6 +1,6 @@
 {
-  "runId" : "53651743-c746-4e02-99fb-fbb14a2026b8",
-  "generatedAt" : "2026-12-04T18:04:12.469618165Z",
+  "runId" : "01fe9756-f22d-42ce-a200-d20f516f0eaa",
+  "generatedAt" : "2026-12-04T18:09:16.373121953Z",
   "metrics" : {
     "questions" : 20,
     "topK" : 6,
@@ -8,7 +8,7 @@
     "citationRecall" : 0.95,
     "faithfulness" : 1.0,
     "termHitRate" : 0.9,
-    "meanLatencyMs" : 13.4
+    "meanLatencyMs" : 28.6
   },
   "questions" : [ {
     "id" : "q01",
@@ -19,7 +19,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "retrieval-augmented-generation", "hybrid-search-rrf", "rag-evaluation-metrics", "chunking-strategies" ],
     "citedDocs" : [ "retrieval-augmented-generation" ],
-    "latencyMs" : 13
+    "latencyMs" : 10
   }, {
     "id" : "q02",
     "question" : "How does RAG differ from fine-tuning?",
@@ -29,7 +29,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "retrieval-augmented-generation", "rag-evaluation-metrics", "docker-compose-local-stack", "chunking-strategies", "postgres-full-text-search" ],
     "citedDocs" : [ "retrieval-augmented-generation" ],
-    "latencyMs" : 8
+    "latencyMs" : 10
   }, {
     "id" : "q03",
     "question" : "Which index does pgvector use for approximate nearest neighbour search?",
@@ -59,7 +59,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "citation-grounding", "retrieval-augmented-generation", "hybrid-search-rrf" ],
     "citedDocs" : [ "citation-grounding" ],
-    "latencyMs" : 38
+    "latencyMs" : 23
   }, {
     "id" : "q06",
     "question" : "How is faithfulness defined in this system?",
@@ -69,7 +69,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "citation-grounding", "rag-evaluation-metrics", "postgres-full-text-search" ],
     "citedDocs" : [ "citation-grounding", "rag-evaluation-metrics" ],
-    "latencyMs" : 11
+    "latencyMs" : 14
   }, {
     "id" : "q07",
     "question" : "What formula does reciprocal rank fusion use?",
@@ -79,7 +79,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "hybrid-search-rrf", "rag-evaluation-metrics", "postgres-full-text-search", "retrieval-augmented-generation", "java-virtual-threads-http" ],
     "citedDocs" : [ "hybrid-search-rrf" ],
-    "latencyMs" : 12
+    "latencyMs" : 31
   }, {
     "id" : "q08",
     "question" : "Why is reciprocal rank fusion used instead of adding raw scores?",
@@ -89,7 +89,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "hybrid-search-rrf", "postgres-full-text-search", "rag-evaluation-metrics", "chunking-strategies" ],
     "citedDocs" : [ "hybrid-search-rrf" ],
-    "latencyMs" : 12
+    "latencyMs" : 29
   }, {
     "id" : "q09",
     "question" : "Which endpoint does Prometheus scrape in Spring Boot?",
@@ -99,7 +99,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "spring-boot-observability", "docker-compose-local-stack", "postgres-full-text-search", "chunking-strategies", "citation-grounding" ],
     "citedDocs" : [ "spring-boot-observability" ],
-    "latencyMs" : 16
+    "latencyMs" : 21
   }, {
     "id" : "q10",
     "question" : "What is Micrometer in Spring Boot?",
@@ -109,7 +109,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "spring-boot-observability", "postgres-full-text-search", "hybrid-search-rrf", "citation-grounding" ],
     "citedDocs" : [ "spring-boot-observability" ],
-    "latencyMs" : 16
+    "latencyMs" : 33
   }, {
     "id" : "q11",
     "question" : "Which index type speeds up PostgreSQL full-text search?",
@@ -119,7 +119,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "postgres-full-text-search", "vector-databases-pgvector", "spring-boot-observability", "retrieval-augmented-generation" ],
     "citedDocs" : [ "postgres-full-text-search", "vector-databases-pgvector" ],
-    "latencyMs" : 10
+    "latencyMs" : 36
   }, {
     "id" : "q12",
     "question" : "What does ts_rank_cd measure?",
@@ -129,7 +129,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "hybrid-search-rrf", "postgres-full-text-search", "chunking-strategies", "java-virtual-threads-http", "citation-grounding" ],
     "citedDocs" : [ "hybrid-search-rrf", "postgres-full-text-search" ],
-    "latencyMs" : 18
+    "latencyMs" : 24
   }, {
     "id" : "q13",
     "question" : "What chunk size and overlap does GroundTruth use as a starting point?",
@@ -139,7 +139,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "chunking-strategies", "citation-grounding", "rag-evaluation-metrics", "spring-boot-observability" ],
     "citedDocs" : [ "chunking-strategies" ],
-    "latencyMs" : 15
+    "latencyMs" : 17
   }, {
     "id" : "q14",
     "question" : "Why is overlap used between chunks?",
@@ -149,7 +149,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "chunking-strategies", "citation-grounding", "retrieval-augmented-generation" ],
     "citedDocs" : [ "chunking-strategies" ],
-    "latencyMs" : 14
+    "latencyMs" : 93
   }, {
     "id" : "q15",
     "question" : "What does retrieval recall at k measure?",
@@ -159,7 +159,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "chunking-strategies", "retrieval-augmented-generation", "rag-evaluation-metrics", "vector-databases-pgvector" ],
     "citedDocs" : [ "chunking-strategies" ],
-    "latencyMs" : 14
+    "latencyMs" : 91
   }, {
     "id" : "q16",
     "question" : "Why keep a fixed gold set?",
@@ -169,7 +169,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "rag-evaluation-metrics", "citation-grounding", "java-virtual-threads-http", "chunking-strategies", "retrieval-augmented-generation" ],
     "citedDocs" : [ "rag-evaluation-metrics", "citation-grounding" ],
-    "latencyMs" : 10
+    "latencyMs" : 21
   }, {
     "id" : "q17",
     "question" : "How does Docker Compose wait for PostgreSQL to be ready?",
@@ -179,7 +179,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "docker-compose-local-stack", "spring-boot-observability", "postgres-full-text-search", "vector-databases-pgvector" ],
     "citedDocs" : [ "docker-compose-local-stack" ],
-    "latencyMs" : 9
+    "latencyMs" : 18
   }, {
     "id" : "q18",
     "question" : "What is the purpose of a named volume in Compose?",
@@ -189,7 +189,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "docker-compose-local-stack", "spring-boot-observability", "hybrid-search-rrf", "java-virtual-threads-http" ],
     "citedDocs" : [ "docker-compose-local-stack" ],
-    "latencyMs" : 9
+    "latencyMs" : 20
   }, {
     "id" : "q19",
     "question" : "What are virtual threads in Java 21?",
@@ -199,7 +199,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "java-virtual-threads-http", "spring-boot-observability", "vector-databases-pgvector", "docker-compose-local-stack", "retrieval-augmented-generation" ],
     "citedDocs" : [ "java-virtual-threads-http" ],
-    "latencyMs" : 11
+    "latencyMs" : 41
   }, {
     "id" : "q20",
     "question" : "Should virtual threads be pooled?",
@@ -209,7 +209,7 @@
     "faithfulness" : 1.0,
     "retrievedDocs" : [ "java-virtual-threads-http", "spring-boot-observability", "chunking-strategies", "retrieval-augmented-generation", "rag-evaluation-metrics" ],
     "citedDocs" : [ "java-virtual-threads-http" ],
-    "latencyMs" : 9
+    "latencyMs" : 17
   } ],
-  "markdown" : "# GroundTruth evaluation report\n\n- Run: `53651743-c746-4e02-99fb-fbb14a2026b8`\n- Generated: 2026-12-04 18:04 UTC\n- Retrieval top-k: 6\n- Questions: 20\n\n## Summary\n\n| Metric | Value | Definition |\n|---|---:|---|\n| Retrieval recall@k | 100.0% | share of questions with a supporting document in the top-k chunks |\n| Citation recall | 95.0% | share of questions whose answer cites a supporting document |\n| Faithfulness | 100.0% | share of answer sentences supported by their cited chunk |\n| Expected-term hit | 90.0% | share of answers containing at least one gold expected term |\n| Mean ask latency | 13.4 ms | end-to-end retrieval + answer + verify |\n\n## Per question\n\n| # | Question | Retrieval hit | Citation hit | Faithfulness | Retrieved docs |\n|---:|---|:---:|:---:|---:|---|\n| 1 | What two components does retrieval-augmented generation combine? | yes | yes | 100.0% | retrieval-augmented-generation, hybrid-search-rrf, rag-evaluation-metrics, chunking-strategies |\n| 2 | How does RAG differ from fine-tuning? | yes | yes | 100.0% | retrieval-augmented-generation, rag-evaluation-metrics, docker-compose-local-stack, chunking-strategies, postgres-full-text-search |\n| 3 | Which index does pgvector use for approximate nearest neighbour search? | yes | yes | 100.0% | vector-databases-pgvector, postgres-full-text-search, hybrid-search-rrf, docker-compose-local-stack |\n| 4 | What does the pgvector operator <=> compute? | yes | yes | 100.0% | vector-databases-pgvector, docker-compose-local-stack, postgres-full-text-search, spring-boot-observability, java-virtual-threads-http |\n| 5 | What does a citation verifier check each answer sentence against? | yes | yes | 100.0% | citation-grounding, retrieval-augmented-generation, hybrid-search-rrf |\n| 6 | How is faithfulness defined in this system? | yes | yes | 100.0% | citation-grounding, rag-evaluation-metrics, postgres-full-text-search |\n| 7 | What formula does reciprocal rank fusion use? | yes | yes | 100.0% | hybrid-search-rrf, rag-evaluation-metrics, postgres-full-text-search, retrieval-augmented-generation, java-virtual-threads-http |\n| 8 | Why is reciprocal rank fusion used instead of adding raw scores? | yes | yes | 100.0% | hybrid-search-rrf, postgres-full-text-search, rag-evaluation-metrics, chunking-strategies |\n| 9 | Which endpoint does Prometheus scrape in Spring Boot? | yes | yes | 100.0% | spring-boot-observability, docker-compose-local-stack, postgres-full-text-search, chunking-strategies, citation-grounding |\n| 10 | What is Micrometer in Spring Boot? | yes | yes | 100.0% | spring-boot-observability, postgres-full-text-search, hybrid-search-rrf, citation-grounding |\n| 11 | Which index type speeds up PostgreSQL full-text search? | yes | yes | 100.0% | postgres-full-text-search, vector-databases-pgvector, spring-boot-observability, retrieval-augmented-generation |\n| 12 | What does ts_rank_cd measure? | yes | yes | 100.0% | hybrid-search-rrf, postgres-full-text-search, chunking-strategies, java-virtual-threads-http, citation-grounding |\n| 13 | What chunk size and overlap does GroundTruth use as a starting point? | yes | yes | 100.0% | chunking-strategies, citation-grounding, rag-evaluation-metrics, spring-boot-observability |\n| 14 | Why is overlap used between chunks? | yes | yes | 100.0% | chunking-strategies, citation-grounding, retrieval-augmented-generation |\n| 15 | What does retrieval recall at k measure? | yes | no | 100.0% | chunking-strategies, retrieval-augmented-generation, rag-evaluation-metrics, vector-databases-pgvector |\n| 16 | Why keep a fixed gold set? | yes | yes | 100.0% | rag-evaluation-metrics, citation-grounding, java-virtual-threads-http, chunking-strategies, retrieval-augmented-generation |\n| 17 | How does Docker Compose wait for PostgreSQL to be ready? | yes | yes | 100.0% | docker-compose-local-stack, spring-boot-observability, postgres-full-text-search, vector-databases-pgvector |\n| 18 | What is the purpose of a named volume in Compose? | yes | yes | 100.0% | docker-compose-local-stack, spring-boot-observability, hybrid-search-rrf, java-virtual-threads-http |\n| 19 | What are virtual threads in Java 21? | yes | yes | 100.0% | java-virtual-threads-http, spring-boot-observability, vector-databases-pgvector, docker-compose-local-stack, retrieval-augmented-generation |\n| 20 | Should virtual threads be pooled? | yes | yes | 100.0% | java-virtual-threads-http, spring-boot-observability, chunking-strategies, retrieval-augmented-generation, rag-evaluation-metrics |\n\n## Reading this report\n\n- Retrieval recall is **document-level**: a hit means any chunk from a gold supporting document appears in the top-k, not that a specific sentence was retrieved.\n- Faithfulness is measured by the same lexical verifier the API exposes. It catches unsupported or uncited sentences, but it is not an NLI model.\n- The default answerer is extractive, so faithfulness is high by construction; the metric becomes meaningful when `ANSWER_MODE=llm` is enabled.\n- Gold questions were written against the seeded corpus; this is a regression harness, not a public benchmark.\n"
+  "markdown" : "# GroundTruth evaluation report\n\n- Run: `01fe9756-f22d-42ce-a200-d20f516f0eaa`\n- Generated: 2026-12-04 18:09 UTC\n- Retrieval top-k: 6\n- Questions: 20\n\n## Summary\n\n| Metric | Value | Definition |\n|---|---:|---|\n| Retrieval recall@k | 100.0% | share of questions with a supporting document in the top-k chunks |\n| Citation recall | 95.0% | share of questions whose answer cites a supporting document |\n| Faithfulness | 100.0% | share of answer sentences supported by their cited chunk |\n| Expected-term hit | 90.0% | share of answers containing at least one gold expected term |\n| Mean ask latency | 28.6 ms | end-to-end retrieval + answer + verify |\n\n## Per question\n\n| # | Question | Retrieval hit | Citation hit | Faithfulness | Retrieved docs |\n|---:|---|:---:|:---:|---:|---|\n| 1 | What two components does retrieval-augmented generation combine? | yes | yes | 100.0% | retrieval-augmented-generation, hybrid-search-rrf, rag-evaluation-metrics, chunking-strategies |\n| 2 | How does RAG differ from fine-tuning? | yes | yes | 100.0% | retrieval-augmented-generation, rag-evaluation-metrics, docker-compose-local-stack, chunking-strategies, postgres-full-text-search |\n| 3 | Which index does pgvector use for approximate nearest neighbour search? | yes | yes | 100.0% | vector-databases-pgvector, postgres-full-text-search, hybrid-search-rrf, docker-compose-local-stack |\n| 4 | What does the pgvector operator <=> compute? | yes | yes | 100.0% | vector-databases-pgvector, docker-compose-local-stack, postgres-full-text-search, spring-boot-observability, java-virtual-threads-http |\n| 5 | What does a citation verifier check each answer sentence against? | yes | yes | 100.0% | citation-grounding, retrieval-augmented-generation, hybrid-search-rrf |\n| 6 | How is faithfulness defined in this system? | yes | yes | 100.0% | citation-grounding, rag-evaluation-metrics, postgres-full-text-search |\n| 7 | What formula does reciprocal rank fusion use? | yes | yes | 100.0% | hybrid-search-rrf, rag-evaluation-metrics, postgres-full-text-search, retrieval-augmented-generation, java-virtual-threads-http |\n| 8 | Why is reciprocal rank fusion used instead of adding raw scores? | yes | yes | 100.0% | hybrid-search-rrf, postgres-full-text-search, rag-evaluation-metrics, chunking-strategies |\n| 9 | Which endpoint does Prometheus scrape in Spring Boot? | yes | yes | 100.0% | spring-boot-observability, docker-compose-local-stack, postgres-full-text-search, chunking-strategies, citation-grounding |\n| 10 | What is Micrometer in Spring Boot? | yes | yes | 100.0% | spring-boot-observability, postgres-full-text-search, hybrid-search-rrf, citation-grounding |\n| 11 | Which index type speeds up PostgreSQL full-text search? | yes | yes | 100.0% | postgres-full-text-search, vector-databases-pgvector, spring-boot-observability, retrieval-augmented-generation |\n| 12 | What does ts_rank_cd measure? | yes | yes | 100.0% | hybrid-search-rrf, postgres-full-text-search, chunking-strategies, java-virtual-threads-http, citation-grounding |\n| 13 | What chunk size and overlap does GroundTruth use as a starting point? | yes | yes | 100.0% | chunking-strategies, citation-grounding, rag-evaluation-metrics, spring-boot-observability |\n| 14 | Why is overlap used between chunks? | yes | yes | 100.0% | chunking-strategies, citation-grounding, retrieval-augmented-generation |\n| 15 | What does retrieval recall at k measure? | yes | no | 100.0% | chunking-strategies, retrieval-augmented-generation, rag-evaluation-metrics, vector-databases-pgvector |\n| 16 | Why keep a fixed gold set? | yes | yes | 100.0% | rag-evaluation-metrics, citation-grounding, java-virtual-threads-http, chunking-strategies, retrieval-augmented-generation |\n| 17 | How does Docker Compose wait for PostgreSQL to be ready? | yes | yes | 100.0% | docker-compose-local-stack, spring-boot-observability, postgres-full-text-search, vector-databases-pgvector |\n| 18 | What is the purpose of a named volume in Compose? | yes | yes | 100.0% | docker-compose-local-stack, spring-boot-observability, hybrid-search-rrf, java-virtual-threads-http |\n| 19 | What are virtual threads in Java 21? | yes | yes | 100.0% | java-virtual-threads-http, spring-boot-observability, vector-databases-pgvector, docker-compose-local-stack, retrieval-augmented-generation |\n| 20 | Should virtual threads be pooled? | yes | yes | 100.0% | java-virtual-threads-http, spring-boot-observability, chunking-strategies, retrieval-augmented-generation, rag-evaluation-metrics |\n\n## Reading this report\n\n- Retrieval recall is **document-level**: a hit means any chunk from a gold supporting document appears in the top-k, not that a specific sentence was retrieved.\n- Faithfulness is measured by the same lexical verifier the API exposes. It catches unsupported or uncited sentences, but it is not an NLI model.\n- The default answerer is extractive, so faithfulness is high by construction; the metric becomes meaningful when `ANSWER_MODE=llm` is enabled.\n- Gold questions were written against the seeded corpus; this is a regression harness, not a public benchmark.\n"
 }
