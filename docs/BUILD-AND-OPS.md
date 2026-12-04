@@ -1,4 +1,4 @@
-# GroundTruth — build and ops note (Phase 1)
+# GroundTruth: build and ops note (Phase 1)
 
 ## What runs
 
@@ -22,7 +22,7 @@ curl -s localhost:8080/actuator/health
 ```
 
 The API waits for the database and embedding service health checks, runs Flyway, then ingests the
-corpus. First startup takes roughly 30–60 seconds on a warm image cache. Open http://localhost:3000.
+corpus. First startup takes roughly 30 to 60 seconds on a warm image cache. Open http://localhost:3000.
 
 ## Verify
 
