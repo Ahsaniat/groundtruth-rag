@@ -1,0 +1,82 @@
+# GroundTruth — build and ops note (Phase 1)
+
+## What runs
+
+| Service | Image | Port | Purpose |
+|---|---|---|---|
+| `db` | `pgvector/pgvector:pg16` | 5433 → 5432 | PostgreSQL 16 with pgvector |
+| `embedding` | built from `embedding-service/` | 8090 → 8080 | OpenAI-compatible hashing embedder |
+| `api` | built from `backend/Dockerfile` | 8080 | Spring Boot 3 / Java 21 |
+| `web` | built from `frontend/Dockerfile` | 3000 → 80 | nginx + React build |
+
+Named volume `groundtruth_pgdata` holds the database. `./reports` is bind-mounted into the API so
+evaluation reports appear on the host. The API container runs as uid 1000; on Linux make sure
+`reports/` is writable by that user (it is in this checkout).
+
+## First run
+
+```bash
+docker compose up -d --build
+docker compose ps
+curl -s localhost:8080/actuator/health
+```
+
+The API waits for the database and embedding service health checks, runs Flyway, then ingests the
+corpus. First startup takes roughly 30–60 seconds on a warm image cache. Open http://localhost:3000.
+
+## Verify
+
+```bash
+bash scripts/smoke-test.sh
+bash scripts/demo.sh
+```
+
+`smoke-test.sh` exits non-zero on the first failed assertion: health, metrics, 10 documents, 24
+chunks, idempotent second ingest, a cited HNSW answer with faithfulness 1.0, and a 20-question report.
+
+## Logs and metrics
+
+```bash
+docker compose logs -f api          # JSON logs (logstash encoder)
+curl -s localhost:8080/actuator/prometheus | grep groundtruth_
+```
+
+Metrics: `groundtruth_ask_requests_total`, `groundtruth_ask_latency_seconds`,
+`groundtruth_ingest_documents_total{result=...}`, `groundtruth_eval_runs_total`.
+
+## Common operations
+
+- **Re-ingest after editing the corpus:** `curl -X POST localhost:8080/api/ingest`. Unchanged files
+  are skipped by content hash; changed ones replace their chunks.
+- **Change the embedding model:** set `EMBEDDING_BASE_URL`, `EMBEDDING_MODEL` and `EMBEDDING_DIM`,
+  then recreate the database volume (`docker compose down -v`) because the pgvector column
+  dimension is fixed by the first migration.
+- **Enable an LLM:** add `ANSWER_MODE=llm`, `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` to `.env`.
+  Nothing is sent anywhere unless these are set.
+- **Stop:** `docker compose down`. Data survives in the named volume.
+- **Reset:** `docker compose down -v` removes the database volume; the next start re-ingests.
+
+## Failure modes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| API restarts, Flyway error | database not ready or wrong credentials | check `docker compose ps`, `docker compose logs db` |
+| Ingest says corpus not found | `CORPUS_DIR` wrong in a non-Compose run | point it at the checkout's `corpus/` |
+| Report download 404 | run id belongs to another volume | re-run evaluation; reports are per database volume |
+| `reports/` not writable | host uid differs from 1000 | adjust ownership or run the API as your uid |
+| Port already in use | 3000/8080/5433/8090 occupied | change the host side of the port mapping |
+
+## Security and cost
+
+No paid service is required and no data leaves the stack by default. The embedding service and
+database are only exposed on localhost ports. If an LLM endpoint is configured, questions and
+retrieved chunks are sent to that provider. The API has no authentication in Phase 1; do not expose
+port 8080 publicly without adding auth and TLS.
+
+## Measured results
+
+- Backend: 24 unit tests, 0 failures (`reports/backend-tests.log`).
+- Frontend: production build passes (`reports/frontend-build.log`).
+- Acceptance: PASS (`reports/smoke-test.log`).
+- Evaluation: 20 questions, retrieval recall 100%, citation recall 95%, faithfulness 100%,
+  expected-term hit 90% on the latest run; one known citation miss is documented in the report.
