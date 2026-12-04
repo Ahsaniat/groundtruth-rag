@@ -135,7 +135,7 @@ export default function AskPanel() {
                     <td>
                       <span className="doc-title">{chunk.docTitle}</span>
                       <span className="doc-meta">
-                        {chunk.heading && chunk.heading !== chunk.docTitle ? chunk.heading : "—"}
+                        {chunk.heading && chunk.heading !== chunk.docTitle ? chunk.heading : "n/a"}
                       </span>
                     </td>
                     <td className="num">{chunk.vectorScore.toFixed(3)}</td>

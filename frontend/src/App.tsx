@@ -45,12 +45,12 @@ export default function App() {
         <span>{meta ? "API online" : "Connecting"}</span>
         <span className="divider" />
         <span>
-          {meta ? `${meta.documentCount} documents · ${meta.chunkCount} chunks` : "—"}
+          {meta ? `${meta.documentCount} documents · ${meta.chunkCount} chunks` : "n/a"}
         </span>
         <span className="divider" />
-        <span>{meta ? `embedding ${meta.embeddingModel}` : "—"}</span>
+        <span>{meta ? `embedding ${meta.embeddingModel}` : "n/a"}</span>
         <span className="divider" />
-        <span>{meta ? `answers: ${meta.llmConfigured ? "LLM" : "extractive baseline"}` : "—"}</span>
+        <span>{meta ? `answers: ${meta.llmConfigured ? "LLM" : "extractive baseline"}` : "n/a"}</span>
         <span className="strip-right">
           <a href="/actuator/prometheus" target="_blank" rel="noreferrer">
             metrics
@@ -72,22 +72,22 @@ export default function App() {
             <h2>Every sentence carries its evidence</h2>
             <ol className="pipeline">
               <li>
-                <strong>Ingest</strong> — heading-aware chunks, embedded and upserted by content hash.
+                <strong>Ingest</strong>: heading-aware chunks, embedded and upserted by content hash.
               </li>
               <li>
-                <strong>Retrieve</strong> — Postgres full-text plus pgvector, fused with reciprocal rank
+                <strong>Retrieve</strong>: Postgres full-text plus pgvector, fused with reciprocal rank
                 fusion and reranked on query coverage.
               </li>
               <li>
-                <strong>Answer</strong> — extractive baseline by default; any OpenAI-compatible model via
+                <strong>Answer</strong>: extractive baseline by default; any OpenAI-compatible model via
                 <code> ANSWER_MODE=llm</code>.
               </li>
               <li>
-                <strong>Verify</strong> — each sentence is checked against the chunk it cites; weak or
+                <strong>Verify</strong>: each sentence is checked against the chunk it cites; weak or
                 uncited claims are flagged.
               </li>
               <li>
-                <strong>Evaluate</strong> — 20 gold questions produce faithfulness and recall, exported as
+                <strong>Evaluate</strong>: 20 gold questions produce faithfulness and recall, exported as
                 Markdown and JSON.
               </li>
             </ol>

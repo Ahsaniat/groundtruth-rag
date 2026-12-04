@@ -52,11 +52,11 @@ export default function IngestPanel(props: {
       }
     >
       <div className="stat-row">
-        <Stat label="Documents" value={props.status?.documentCount ?? "—"} />
-        <Stat label="Chunks" value={props.status?.chunkCount ?? "—"} />
+        <Stat label="Documents" value={props.status?.documentCount ?? "n/a"} />
+        <Stat label="Chunks" value={props.status?.chunkCount ?? "n/a"} />
         <Stat
           label="Embedding"
-          value={props.meta ? `${props.meta.embeddingDimension}d` : "—"}
+          value={props.meta ? `${props.meta.embeddingDimension}d` : "n/a"}
           hint={props.meta?.embeddingMode === "http" ? "service" : "local hash"}
         />
       </div>
