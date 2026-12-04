@@ -1,0 +1,20 @@
+{"id": "q01", "question": "What two components does retrieval-augmented generation combine?", "supportingDocs": ["retrieval-augmented-generation"], "expectedTerms": ["retrieval component"]}
+{"id": "q02", "question": "How does RAG differ from fine-tuning?", "supportingDocs": ["retrieval-augmented-generation"], "expectedTerms": ["fine-tuning"]}
+{"id": "q03", "question": "Which index does pgvector use for approximate nearest neighbour search?", "supportingDocs": ["vector-databases-pgvector"], "expectedTerms": ["HNSW"]}
+{"id": "q04", "question": "What does the pgvector operator <=> compute?", "supportingDocs": ["vector-databases-pgvector"], "expectedTerms": ["cosine distance"]}
+{"id": "q05", "question": "What does a citation verifier check each answer sentence against?", "supportingDocs": ["citation-grounding"], "expectedTerms": ["cited", "evidence"]}
+{"id": "q06", "question": "How is faithfulness defined in this system?", "supportingDocs": ["citation-grounding"], "expectedTerms": ["supported"]}
+{"id": "q07", "question": "What formula does reciprocal rank fusion use?", "supportingDocs": ["hybrid-search-rrf"], "expectedTerms": ["one divided by"]}
+{"id": "q08", "question": "Why is reciprocal rank fusion used instead of adding raw scores?", "supportingDocs": ["hybrid-search-rrf"], "expectedTerms": ["position"]}
+{"id": "q09", "question": "Which endpoint does Prometheus scrape in Spring Boot?", "supportingDocs": ["spring-boot-observability"], "expectedTerms": ["prometheus"]}
+{"id": "q10", "question": "What is Micrometer in Spring Boot?", "supportingDocs": ["spring-boot-observability"], "expectedTerms": ["metrics facade"]}
+{"id": "q11", "question": "Which index type speeds up PostgreSQL full-text search?", "supportingDocs": ["postgres-full-text-search"], "expectedTerms": ["GIN"]}
+{"id": "q12", "question": "What does ts_rank_cd measure?", "supportingDocs": ["postgres-full-text-search"], "expectedTerms": ["cover density"]}
+{"id": "q13", "question": "What chunk size and overlap does GroundTruth use as a starting point?", "supportingDocs": ["chunking-strategies"], "expectedTerms": ["180", "40"]}
+{"id": "q14", "question": "Why is overlap used between chunks?", "supportingDocs": ["chunking-strategies"], "expectedTerms": ["overlap"]}
+{"id": "q15", "question": "What does retrieval recall at k measure?", "supportingDocs": ["rag-evaluation-metrics"], "expectedTerms": ["relevant evidence"]}
+{"id": "q16", "question": "Why keep a fixed gold set?", "supportingDocs": ["rag-evaluation-metrics"], "expectedTerms": ["fixed"]}
+{"id": "q17", "question": "How does Docker Compose wait for PostgreSQL to be ready?", "supportingDocs": ["docker-compose-local-stack"], "expectedTerms": ["dependency", "ready"]}
+{"id": "q18", "question": "What is the purpose of a named volume in Compose?", "supportingDocs": ["docker-compose-local-stack"], "expectedTerms": ["stores database files"]}
+{"id": "q19", "question": "What are virtual threads in Java 21?", "supportingDocs": ["java-virtual-threads-http"], "expectedTerms": ["lightweight"]}
+{"id": "q20", "question": "Should virtual threads be pooled?", "supportingDocs": ["java-virtual-threads-http"], "expectedTerms": ["should not be pooled"]}
