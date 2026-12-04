@@ -1,0 +1,60 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: groundtruth
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/groundtruth}
+    username: ${DATABASE_USER:groundtruth}
+    password: ${DATABASE_PASSWORD:groundtruth}
+    hikari:
+      maximum-pool-size: 10
+  flyway:
+    placeholders:
+      embeddingDim: ${EMBEDDING_DIM:384}
+  jackson:
+    default-property-inclusion: non_null
+
+groundtruth:
+  corpus-dir: ${CORPUS_DIR:./corpus}
+  reports-dir: ${REPORTS_DIR:./reports}
+  ingest-on-startup: ${INGEST_ON_STARTUP:false}
+  embedding:
+    mode: ${EMBEDDING_MODE:hash}
+    base-url: ${EMBEDDING_BASE_URL:http://localhost:8090/v1}
+    api-key: ${EMBEDDING_API_KEY:}
+    model: ${EMBEDDING_MODEL:local-hash-384}
+    dimension: ${EMBEDDING_DIM:384}
+    timeout-seconds: ${EMBEDDING_TIMEOUT_SECONDS:30}
+  retrieval:
+    top-k: ${RETRIEVAL_TOP_K:6}
+    vector-k: ${RETRIEVAL_VECTOR_K:30}
+    lexical-k: ${RETRIEVAL_LEXICAL_K:30}
+    rrf-k: ${RETRIEVAL_RRF_K:60}
+  answer:
+    mode: ${ANSWER_MODE:extractive}
+    max-sentences: ${ANSWER_MAX_SENTENCES:2}
+  llm:
+    base-url: ${LLM_BASE_URL:}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:60}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    tags:
+      application: groundtruth
+
+logging:
+  level:
+    root: INFO
+    dev.softwarefarm.groundtruth: INFO
