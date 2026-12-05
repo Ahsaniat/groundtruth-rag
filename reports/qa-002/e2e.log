@@ -1,0 +1,29 @@
+
+> groundtruth-dashboard@0.1.0 test:e2e
+> playwright test
+
+
+Running 6 tests using 1 worker
+
+  -  1 [mobile-360] › e2e/a11y.spec.ts:5:1 › axe critical and serious checks at 1440
+OVERFLOW 360 ask scrollWidth=360 innerWidth=360
+OVERFLOW 360 corpus scrollWidth=360 innerWidth=360
+OVERFLOW 360 eval scrollWidth=360 innerWidth=360
+EVAL-SCROLL 360 eval table scrollWidth=569 clientWidth=328 pageScrollWidth=360 innerWidth=360
+BROWSER mobile-360 consoleErrors=none pageErrors=none
+  ✓  2 [mobile-360] › e2e/fieldnotes.spec.ts:64:1 › Field Notes live data on all three screens (12.0s)
+  -  3 [tablet-768] › e2e/a11y.spec.ts:5:1 › axe critical and serious checks at 1440
+OVERFLOW 768 ask scrollWidth=768 innerWidth=768
+OVERFLOW 768 corpus scrollWidth=768 innerWidth=768
+OVERFLOW 768 eval scrollWidth=768 innerWidth=768
+BROWSER tablet-768 consoleErrors=none pageErrors=none
+  ✓  4 [tablet-768] › e2e/fieldnotes.spec.ts:64:1 › Field Notes live data on all three screens (12.3s)
+  ✓  5 [desktop-1440] › e2e/a11y.spec.ts:5:1 › axe critical and serious checks at 1440 (10.6s)
+OVERFLOW 1440 ask scrollWidth=1440 innerWidth=1440
+OVERFLOW 1440 corpus scrollWidth=1440 innerWidth=1440
+OVERFLOW 1440 eval scrollWidth=1440 innerWidth=1440
+BROWSER desktop-1440 consoleErrors=none pageErrors=none
+  ✓  6 [desktop-1440] › e2e/fieldnotes.spec.ts:64:1 › Field Notes live data on all three screens (11.7s)
+
+  2 skipped
+  4 passed (49.3s)

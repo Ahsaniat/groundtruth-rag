@@ -1,0 +1,164 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< dev.softwarefarm:groundtruth >--------------------
+[INFO] Building GroundTruth 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ groundtruth ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ groundtruth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ groundtruth ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ groundtruth ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ groundtruth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.softwarefarm.groundtruth.util.TextTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.253 s -- in dev.softwarefarm.groundtruth.util.TextTest
+[INFO] Running dev.softwarefarm.groundtruth.embedding.HashEmbeddingClientTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in dev.softwarefarm.groundtruth.embedding.HashEmbeddingClientTest
+[INFO] Running dev.softwarefarm.groundtruth.verify.CitationVerifierTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in dev.softwarefarm.groundtruth.verify.CitationVerifierTest
+[INFO] Running dev.softwarefarm.groundtruth.web.ApiContractTest
+09:35:47.900 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.softwarefarm.groundtruth.GroundTruthApplication for test class dev.softwarefarm.groundtruth.web.ApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+{"@timestamp":"2026-12-05T09:35:49.686821453+06:00","@version":"1","message":"Starting ApiContractTest using Java 21.0.13.1 with PID 1356080 (started by ahsan in /home/ahsan/artemis/projects/groundtruth/backend)","logger_name":"dev.softwarefarm.groundtruth.web.ApiContractTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:49.706904335+06:00","@version":"1","message":"No active profile set, falling back to 1 default profile: \"default\"","logger_name":"dev.softwarefarm.groundtruth.web.ApiContractTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:49.99991895+06:00","@version":"1","message":"HV000001: Hibernate Validator 9.1.6.Final","logger_name":"org.hibernate.validator.internal.util.Version","thread_name":"background-preinit","level":"INFO","level_value":20000,"service":"groundtruth"}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+WARNING: A Java agent has been loaded dynamically (/home/ahsan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+{"@timestamp":"2026-12-05T09:35:55.615473348+06:00","@version":"1","message":"\n\nUsing generated security password: c0a63c3e-8e61-4c93-b9df-cea43ba377e8\n\nThis generated password is for development use only. Your security configuration must be updated before running your application in production.\n","logger_name":"org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration","thread_name":"main","level":"WARN","level_value":30000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:55.664552863+06:00","@version":"1","message":"Initializing Spring TestDispatcherServlet ''","logger_name":"org.springframework.boot.test.mock.web.SpringBootMockServletContext","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:55.665625751+06:00","@version":"1","message":"Initializing Servlet ''","logger_name":"org.springframework.test.web.servlet.TestDispatcherServlet","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:55.669716726+06:00","@version":"1","message":"Completed initialization in 2 ms","logger_name":"org.springframework.test.web.servlet.TestDispatcherServlet","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:55.983569422+06:00","@version":"1","message":"Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager","logger_name":"org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:56.412256382+06:00","@version":"1","message":"Started ApiContractTest in 8.39 seconds (process running for 11.444)","logger_name":"dev.softwarefarm.groundtruth.web.ApiContractTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 10.73 s -- in dev.softwarefarm.groundtruth.web.ApiContractTest
+[INFO] Running dev.softwarefarm.groundtruth.answer.ExtractiveAnswererTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.105 s -- in dev.softwarefarm.groundtruth.answer.ExtractiveAnswererTest
+[INFO] Running dev.softwarefarm.groundtruth.ingest.ChunkerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in dev.softwarefarm.groundtruth.ingest.ChunkerTest
+[INFO] Running dev.softwarefarm.groundtruth.retrieval.HybridRankerTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in dev.softwarefarm.groundtruth.retrieval.HybridRankerTest
+[INFO] Running dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest
+{"@timestamp":"2026-12-05T09:35:58.527400772+06:00","@version":"1","message":"Could not detect default configuration classes for test class [dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest]: DataPathIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.","logger_name":"org.springframework.test.context.support.AnnotationConfigContextLoaderUtils","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:58.571955346+06:00","@version":"1","message":"Found @SpringBootConfiguration dev.softwarefarm.groundtruth.GroundTruthApplication for test class dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest","logger_name":"org.springframework.boot.test.context.SpringBootTestContextBootstrapper","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:58.655286229+06:00","@version":"1","message":"Image pull policy will be performed by: DefaultPullPolicy()","logger_name":"org.testcontainers.images.PullPolicy","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:58.658609589+06:00","@version":"1","message":"Image name substitution will be performed by: DefaultImageNameSubstitutor (composite of 'ConfigurationFileImageNameSubstitutor' and 'PrefixingImageNameSubstitutor')","logger_name":"org.testcontainers.utility.ImageNameSubstitutor","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:58.667807742+06:00","@version":"1","message":"Testcontainers version: 2.0.5","logger_name":"org.testcontainers.DockerClientFactory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:59.009669461+06:00","@version":"1","message":"Loaded org.testcontainers.dockerclient.UnixSocketClientProviderStrategy from ~/.testcontainers.properties, will try it first","logger_name":"org.testcontainers.dockerclient.DockerClientProviderStrategy","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:59.639634889+06:00","@version":"1","message":"Found Docker environment with local Unix socket (unix:///var/run/docker.sock)","logger_name":"org.testcontainers.dockerclient.DockerClientProviderStrategy","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:59.641201985+06:00","@version":"1","message":"Docker host IP address is localhost","logger_name":"org.testcontainers.DockerClientFactory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:59.657293943+06:00","@version":"1","message":"Connected to docker: \n  Server Version: 29.6.2\n  API Version: 1.55\n  Operating System: Ubuntu 24.04.4 LTS\n  Total Memory: 11657 MB","logger_name":"org.testcontainers.DockerClientFactory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:59.854503061+06:00","@version":"1","message":"Creating container for image: testcontainers/ryuk:0.14.0","logger_name":"tc.testcontainers/ryuk:0.14.0","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:35:59.880230857+06:00","@version":"1","message":"Credential helper/store (docker-credential-desktop) does not have credentials for https://index.docker.io/v1/","logger_name":"org.testcontainers.utility.RegistryAuthLocator","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:00.320350408+06:00","@version":"1","message":"Container testcontainers/ryuk:0.14.0 is starting: 9c6ab5871b7d2b7019fed24536cf5620a2f045fb68bbc155536c6452cf31fda3","logger_name":"tc.testcontainers/ryuk:0.14.0","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:01.388852968+06:00","@version":"1","message":"Container testcontainers/ryuk:0.14.0 started in PT1.534325598S","logger_name":"tc.testcontainers/ryuk:0.14.0","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:01.399476142+06:00","@version":"1","message":"Ryuk started - will monitor and terminate Testcontainers containers on JVM exit","logger_name":"org.testcontainers.utility.RyukResourceReaper","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:01.400088348+06:00","@version":"1","message":"Checking the system...","logger_name":"org.testcontainers.DockerClientFactory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:01.400944317+06:00","@version":"1","message":"✔︎ Docker server version should be at least 1.6.0","logger_name":"org.testcontainers.DockerClientFactory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:01.40246823+06:00","@version":"1","message":"Creating container for image: pgvector/pgvector:pg16","logger_name":"tc.pgvector/pgvector:pg16","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:01.771976501+06:00","@version":"1","message":"Container pgvector/pgvector:pg16 is starting: ab20f0d8a55f24f63ff5c9b713a04cdafa10b5de87fd7cb354298d1a4e147e63","logger_name":"tc.pgvector/pgvector:pg16","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:12.961337201+06:00","@version":"1","message":"Container pgvector/pgvector:pg16 started in PT11.558859663S","logger_name":"tc.pgvector/pgvector:pg16","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:12.962307454+06:00","@version":"1","message":"Container is started (JDBC URL: jdbc:postgresql://localhost:32773/groundtruth?loggerLevel=OFF)","logger_name":"tc.pgvector/pgvector:pg16","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+{"@timestamp":"2026-12-05T09:36:13.046623236+06:00","@version":"1","message":"Starting DataPathIntegrationTest using Java 21.0.13.1 with PID 1356080 (started by ahsan in /home/ahsan/artemis/projects/groundtruth/backend)","logger_name":"dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:13.061723926+06:00","@version":"1","message":"The following 1 profile is active: \"test\"","logger_name":"dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:37.900878258+06:00","@version":"1","message":"Database: jdbc:postgresql://localhost:32773/groundtruth?loggerLevel=OFF (PostgreSQL 16.16)","logger_name":"org.flywaydb.core.FlywayExecutor","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:37.966985354+06:00","@version":"1","message":"Schema history table \"public\".\"flyway_schema_history\" does not exist yet","logger_name":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:37.976404406+06:00","@version":"1","message":"Successfully validated 2 migrations (execution time 00:00.028s)","logger_name":"org.flywaydb.core.internal.command.DbValidate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:37.992083519+06:00","@version":"1","message":"Creating Schema History table \"public\".\"flyway_schema_history\" ...","logger_name":"org.flywaydb.core.internal.schemahistory.JdbcTableSchemaHistory","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:38.054807905+06:00","@version":"1","message":"Current version of schema \"public\": << Empty Schema >>","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:38.083786319+06:00","@version":"1","message":"Migrating schema \"public\" to version \"1 - init\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:38.161818512+06:00","@version":"1","message":"Migrating schema \"public\" to version \"2 - runtime role\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:38.178454184+06:00","@version":"1","message":"Successfully applied 2 migrations to schema \"public\", now at version v2 (execution time 00:00.056s)","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.178750195+06:00","@version":"1","message":"Started DataPathIntegrationTest in 26.211 seconds (process running for 54.21)","logger_name":"dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.195515011+06:00","@version":"1","message":"HikariPool-1 - Starting...","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.221267753+06:00","@version":"1","message":"HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@1b7a2459","logger_name":"com.zaxxer.hikari.pool.HikariPool","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.225649511+06:00","@version":"1","message":"HikariPool-1 - Start completed.","logger_name":"com.zaxxer.hikari.HikariDataSource","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.395969168+06:00","@version":"1","message":"ingested document slug=chunking-strategies chunks=3 words=381","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.405638756+06:00","@version":"1","message":"ingested document slug=citation-grounding chunks=3 words=367","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.418336564+06:00","@version":"1","message":"ingested document slug=docker-compose-local-stack chunks=3 words=373","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.428633229+06:00","@version":"1","message":"ingested document slug=hybrid-search-rrf chunks=2 words=344","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.435573527+06:00","@version":"1","message":"ingested document slug=java-virtual-threads-http chunks=2 words=334","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.441257624+06:00","@version":"1","message":"ingested document slug=postgres-full-text-search chunks=2 words=319","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.44829682+06:00","@version":"1","message":"ingested document slug=rag-evaluation-metrics chunks=2 words=337","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.458416285+06:00","@version":"1","message":"ingested document slug=retrieval-augmented-generation chunks=3 words=434","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.466552852+06:00","@version":"1","message":"ingested document slug=spring-boot-observability chunks=2 words=331","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.475713827+06:00","@version":"1","message":"ingested document slug=vector-databases-pgvector chunks=2 words=314","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.482092025+06:00","@version":"1","message":"ingest finished scanned=10 inserted=10 updated=0 skipped=0 chunks=24 ms=115","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.500923388+06:00","@version":"1","message":"ingest finished scanned=10 inserted=0 updated=0 skipped=10 chunks=0 ms=10","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.550474759+06:00","@version":"1","message":"answered question=\"Which index does pgvector use for approximate nearest neighbour search?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=7","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.557263006+06:00","@version":"1","message":"answered question=\"Which index does pgvector use for approximate nearest neighbour search?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=6","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.647667262+06:00","@version":"1","message":"answered question=\"What two components does retrieval-augmented generation combine?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=10","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.660233973+06:00","@version":"1","message":"answered question=\"How does RAG differ from fine-tuning?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=11","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.670073904+06:00","@version":"1","message":"answered question=\"Which index does pgvector use for approximate nearest neighbour search?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=9","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.683385341+06:00","@version":"1","message":"answered question=\"What does the pgvector operator <=> compute?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=12","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.699455367+06:00","@version":"1","message":"answered question=\"What does a citation verifier check each answer sentence against?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=15","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.712103901+06:00","@version":"1","message":"answered question=\"How is faithfulness defined in this system?\" strategy=extractive candidates=24 citations=2 faithfulness=1.0 ms=11","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.721694078+06:00","@version":"1","message":"answered question=\"What formula does reciprocal rank fusion use?\" strategy=extractive candidates=24 citations=2 faithfulness=1.0 ms=8","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.733373744+06:00","@version":"1","message":"answered question=\"Why is reciprocal rank fusion used instead of adding raw scores?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=10","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.754090618+06:00","@version":"1","message":"answered question=\"Which endpoint does Prometheus scrape in Spring Boot?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=20","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.761641976+06:00","@version":"1","message":"answered question=\"What is Micrometer in Spring Boot?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=6","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.767180211+06:00","@version":"1","message":"answered question=\"Which index type speeds up PostgreSQL full-text search?\" strategy=extractive candidates=24 citations=2 faithfulness=1.0 ms=4","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.77273411+06:00","@version":"1","message":"answered question=\"What does ts_rank_cd measure?\" strategy=extractive candidates=24 citations=2 faithfulness=1.0 ms=4","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.779371121+06:00","@version":"1","message":"answered question=\"What chunk size and overlap does GroundTruth use as a starting point?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=5","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.788928324+06:00","@version":"1","message":"answered question=\"Why is overlap used between chunks?\" strategy=extractive candidates=24 citations=2 faithfulness=1.0 ms=8","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.796048808+06:00","@version":"1","message":"answered question=\"What does retrieval recall at k measure?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=6","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.805256969+06:00","@version":"1","message":"answered question=\"Why keep a fixed gold set?\" strategy=extractive candidates=24 citations=2 faithfulness=1.0 ms=8","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.813929658+06:00","@version":"1","message":"answered question=\"How does Docker Compose wait for PostgreSQL to be ready?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=7","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.820078225+06:00","@version":"1","message":"answered question=\"What is the purpose of a named volume in Compose?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=5","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.82527446+06:00","@version":"1","message":"answered question=\"What are virtual threads in Java 21?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=4","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.831855096+06:00","@version":"1","message":"answered question=\"Should virtual threads be pooled?\" strategy=extractive candidates=24 citations=1 faithfulness=1.0 ms=6","logger_name":"dev.softwarefarm.groundtruth.answer.AnswerService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T09:36:39.846537602+06:00","@version":"1","message":"evaluation finished questions=20 recall=1.0 citationRecall=0.95 faithfulness=1.0 ms=8.45","logger_name":"dev.softwarefarm.groundtruth.eval.EvalService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 42.26 s -- in dev.softwarefarm.groundtruth.integration.DataPathIntegrationTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 56, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.1:jar (default-jar) @ groundtruth ---
+[INFO] 
+[INFO] --- spring-boot:4.2.0:repackage (repackage) @ groundtruth ---
+[INFO] Replacing main artifact /home/ahsan/artemis/projects/groundtruth/backend/target/groundtruth-0.1.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[INFO] The original artifact has been renamed to /home/ahsan/artemis/projects/groundtruth/backend/target/groundtruth-0.1.0.jar.original
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:24 min
+[INFO] Finished at: 2026-12-05T09:36:42+06:00
+[INFO] ------------------------------------------------------------------------
