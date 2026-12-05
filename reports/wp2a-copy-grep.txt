@@ -1,0 +1,19 @@
+# Copy, boundary and design checks for WP2a, 2026-12-05T01:54:04Z
+
+$ grep -RnP "\x{2014}" frontend/src frontend/index.html frontend/public frontend/dist
+no matches
+
+$ grep -Rni actuator frontend/src frontend/dist
+no matches
+
+$ grep -Rno "data-testid" frontend/src | wc -l
+12
+
+# Contrast ratios computed from the tokens (WCAG 2.2):
+ink on field: 13.64:1
+muted on field: 5.87:1
+faint on field: 4.65:1
+accent on field: 4.51:1
+paper on ink: 15.42:1
+pass on field: 6.02:1
+fail on field: 6.05:1
