@@ -1,0 +1,35 @@
+spring:
+  jackson:
+    default-property-inclusion: non_null
+
+groundtruth:
+  corpus-dir: ../corpus
+  reports-dir: target/test-reports
+  ingest-on-startup: false
+  cors:
+    allowed-origins: http://localhost:3000,http://localhost:5173
+  embedding:
+    mode: hash
+    base-url: http://127.0.0.1:1/v1
+    api-key: ""
+    model: local-hash-384
+    dimension: 384
+    timeout-seconds: 5
+  retrieval:
+    top-k: 6
+    vector-k: 30
+    lexical-k: 30
+    rrf-k: 60
+  answer:
+    mode: extractive
+    max-sentences: 2
+  llm:
+    base-url: ""
+    api-key: ""
+    model: ""
+    timeout-seconds: 5
+
+management:
+  endpoint:
+    health:
+      show-details: never
