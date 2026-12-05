@@ -100,6 +100,7 @@ export default function CorpusScreen({
         </p>
       )}
 
+      <h2 className="sr-only">Corpus register and last run</h2>
       <div className="countband">
         <div className="count">
           <b data-testid="doc-count">{status?.documentCount ?? "n/a"}</b>

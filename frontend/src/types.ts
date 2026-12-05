@@ -133,3 +133,11 @@ export interface EvalRunSummary {
   topK: number;
   metrics: EvalMetrics;
 }
+
+export interface EvalRun {
+  id: string;
+  createdAt: string;
+  topK: number;
+  metrics: EvalMetrics;
+  reportMd: string;
+}

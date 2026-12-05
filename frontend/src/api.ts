@@ -1,6 +1,7 @@
 import type {
   AskResponse,
   EvalReport,
+  EvalRun,
   EvalRunSummary,
   IngestStats,
   IngestStatus,
@@ -42,5 +43,6 @@ export const api = {
       body: JSON.stringify({ topK })
     }),
   runs: () => request<EvalRunSummary[]>("/eval/runs"),
+  run: (runId: string) => request<EvalRun>(`/eval/runs/${runId}`),
   reportUrl: (runId: string) => `${BASE}/eval/runs/${runId}/report`
 };

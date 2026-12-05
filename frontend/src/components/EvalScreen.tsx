@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { api } from "../api";
-import type { EvalReport, EvalRunSummary, IngestStatus, Meta } from "../types";
+import type { EvalMetrics, EvalRunSummary, IngestStatus, Meta } from "../types";
 import {
   ErrorNote,
   Loading,
@@ -11,6 +11,48 @@ import {
   pct
 } from "./shared";
 
+interface TableQuestion {
+  id: string;
+  question: string;
+  retrievalHit: boolean;
+  citationHit: boolean;
+  termHit: boolean | null;
+  faithfulness: number;
+}
+
+interface EvalView {
+  runId: string;
+  generatedAt: string;
+  metrics: EvalMetrics;
+  questions: TableQuestion[];
+  stored: boolean;
+}
+
+function parseStoredQuestions(markdown: string): TableQuestion[] {
+  const questions: TableQuestion[] = [];
+  for (const raw of markdown.split("\n")) {
+    const line = raw.trim();
+    if (!line.startsWith("|")) continue;
+    const normalized = line.replace(/\\\|/g, "\u0000");
+    const cells = normalized
+      .split("|")
+      .slice(1, -1)
+      .map((cell) => cell.trim().replace(/\u0000/g, "|"));
+    if (cells.length < 6 || !/^\d+$/.test(cells[0])) continue;
+    const faithfulness = Number.parseFloat(cells[4].replace("%", "")) / 100;
+    if (!Number.isFinite(faithfulness)) continue;
+    questions.push({
+      id: `q${cells[0].padStart(2, "0")}`,
+      question: cells[1],
+      retrievalHit: cells[2] === "yes",
+      citationHit: cells[3] === "yes",
+      termHit: null,
+      faithfulness
+    });
+  }
+  return questions;
+}
+
 export default function EvalScreen({
   meta,
   status
@@ -20,10 +62,12 @@ export default function EvalScreen({
 }) {
   const [topK, setTopK] = useState(6);
   const [busy, setBusy] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [report, setReport] = useState<EvalReport | null>(null);
+  const [report, setReport] = useState<EvalView | null>(null);
   const [runs, setRuns] = useState<EvalRunSummary[]>([]);
   const topKInitialised = useRef(false);
+  const userRan = useRef(false);
 
   useEffect(() => {
     if (meta && !topKInitialised.current) {
@@ -33,18 +77,66 @@ export default function EvalScreen({
   }, [meta]);
 
   useEffect(() => {
+    let cancelled = false;
     api
       .runs()
-      .then(setRuns)
-      .catch(() => setRuns([]));
+      .then(async (list) => {
+        if (cancelled) return;
+        setRuns(list);
+        if (userRan.current || list.length === 0) {
+          setHistoryLoading(false);
+          return;
+        }
+        try {
+          const stored = await api.run(list[0].id);
+          if (cancelled || userRan.current) return;
+          setReport({
+            runId: stored.id,
+            generatedAt: stored.createdAt,
+            metrics: stored.metrics,
+            questions: parseStoredQuestions(stored.reportMd),
+            stored: true
+          });
+        } catch (e) {
+          if (!cancelled) {
+            setError(e instanceof Error ? e.message : "Could not load the latest stored run");
+          }
+        } finally {
+          if (!cancelled) setHistoryLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setRuns([]);
+          setHistoryLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function run() {
+    userRan.current = true;
+    setHistoryLoading(false);
     setBusy(true);
     setError(null);
     try {
       const result = await api.runEval(topK);
-      setReport(result);
+      setReport({
+        runId: result.runId,
+        generatedAt: result.generatedAt,
+        metrics: result.metrics,
+        questions: result.questions.map((question) => ({
+          id: question.id,
+          question: question.question,
+          retrievalHit: question.retrievalHit,
+          citationHit: question.citationHit,
+          termHit: question.termHit,
+          faithfulness: question.faithfulness
+        })),
+        stored: false
+      });
       setRuns(await api.runs());
     } catch (e) {
       setError(e instanceof Error ? e.message : "The evaluation failed");
@@ -55,8 +147,10 @@ export default function EvalScreen({
 
   const misses =
     report?.questions.filter(
-      (question) => !question.retrievalHit || !question.citationHit || !question.termHit
+      (question) =>
+        !question.retrievalHit || !question.citationHit || question.termHit === false
     ) ?? [];
+  const hasUnknownTerm = report?.questions.some((question) => question.termHit === null) ?? false;
 
   const corpusLabel = meta
     ? `${meta.documentCount} docs / ${meta.chunkCount} chunks`
@@ -142,8 +236,9 @@ export default function EvalScreen({
 
       {error && <ErrorNote message={error} />}
       {busy && <Loading label="Running twenty gold questions and writing the report" />}
+      {historyLoading && !busy && !report && <Loading label="Loading the latest stored run" />}
 
-      {!busy && !report && (
+      {!busy && !historyLoading && !report && (
         <p className="empty-note">
           Run the gold set to see the scoreline and every question result. Nothing is shown before the run.
         </p>
@@ -160,7 +255,10 @@ export default function EvalScreen({
             <div className={report.metrics.citationRecall < 1 ? "score attention" : "score"}>
               <b>{pct(report.metrics.citationRecall)}</b>
               <span>citation recall</span>
-              <small>{Math.round(report.metrics.citationRecall * report.metrics.questions)} of {report.metrics.questions} questions</small>
+              <small>
+                {Math.round(report.metrics.citationRecall * report.metrics.questions)} of{" "}
+                {report.metrics.questions} questions
+              </small>
             </div>
             <div className="score">
               <b>{pct(report.metrics.faithfulness)}</b>
@@ -182,6 +280,7 @@ export default function EvalScreen({
             </div>
           </div>
 
+          <h2 className="sr-only">Evaluation report</h2>
           <div className="report">
             <div className="report-main">
               <div className="list-head">
@@ -202,7 +301,10 @@ export default function EvalScreen({
                 </thead>
                 <tbody>
                   {report.questions.map((question, index) => {
-                    const missed = !question.retrievalHit || !question.citationHit || !question.termHit;
+                    const missed =
+                      !question.retrievalHit ||
+                      !question.citationHit ||
+                      question.termHit === false;
                     return (
                       <tr key={question.id} className={missed ? "miss" : undefined}>
                         <td className="num">{index + 1}</td>
@@ -214,7 +316,11 @@ export default function EvalScreen({
                           <Mark ok={question.citationHit} label="citation" />
                         </td>
                         <td>
-                          <Mark ok={question.termHit} label="term" />
+                          {question.termHit === null ? (
+                            <span className="mk na">n/a</span>
+                          ) : (
+                            <Mark ok={question.termHit} label="term" />
+                          )}
                         </td>
                         <td className="num">{question.faithfulness.toFixed(3)}</td>
                       </tr>
@@ -237,14 +343,20 @@ export default function EvalScreen({
 
             <aside className="report-side">
               <div className="side-block">
-                <h3>{misses.length === 0 ? "No misses in this run" : `${misses.length} miss${misses.length === 1 ? "" : "es"}, named`}</h3>
+                <h3>
+                  {misses.length === 0
+                    ? hasUnknownTerm
+                      ? "No retrieval or citation misses"
+                      : "No misses in this run"
+                    : `${misses.length} miss${misses.length === 1 ? "" : "es"}, named`}
+                </h3>
                 {misses.length > 0 ? (
                   <ul className="miss-list">
                     {misses.map((question) => {
                       const failed = [
                         !question.retrievalHit && "retrieval",
                         !question.citationHit && "citation",
-                        !question.termHit && "term"
+                        question.termHit === false && "term"
                       ].filter(Boolean) as string[];
                       return (
                         <li key={question.id}>
@@ -257,6 +369,11 @@ export default function EvalScreen({
                       );
                     })}
                   </ul>
+                ) : hasUnknownTerm ? (
+                  <p>
+                    Term checks are not stored in the saved report; retrieval and citation checks have
+                    no misses.
+                  </p>
                 ) : (
                   <p>Every question hit its retrieval, citation and expected-term check.</p>
                 )}
@@ -287,6 +404,12 @@ export default function EvalScreen({
                   <br />
                   runs recorded <b>{runs.length}</b>
                 </div>
+                {report.stored && (
+                  <p>
+                    Loaded from the saved run. Per-question term checks are not stored, so those cells
+                    show n/a.
+                  </p>
+                )}
               </div>
             </aside>
           </div>

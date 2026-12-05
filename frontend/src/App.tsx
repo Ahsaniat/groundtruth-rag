@@ -79,7 +79,7 @@ export default function App() {
         </div>
         <div className="issue">
           <span>{formatDay(new Date())}</span>
-          <span>Local stack / extractive answers / CC0 corpus</span>
+          <span>Local stack / Spring Boot 4.2 / Java 21 / extractive answers / CC0 corpus</span>
         </div>
       </header>
       <div className="rule" />
@@ -98,13 +98,6 @@ export default function App() {
         {screen === "corpus" && <CorpusScreen status={status} meta={meta} onRefresh={refresh} />}
         {screen === "eval" && <EvalScreen meta={meta} status={status} />}
       </main>
-
-      <footer className="site-footer">
-        <span>
-          GroundTruth Phase 1 / Spring Boot 4.2 / Java 21 / PostgreSQL + pgvector / React
-        </span>
-        <span>Local by default. No data leaves the stack unless you configure an LLM endpoint.</span>
-      </footer>
     </div>
   );
 }
