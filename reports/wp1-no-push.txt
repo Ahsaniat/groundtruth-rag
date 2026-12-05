@@ -1,0 +1,24 @@
+# No-push proof, 2026-12-05T01:20:30Z
+
+$ git remote -v
+origin	https://github.com/Ahsaniat/groundtruth-rag.git (fetch)
+origin	https://github.com/Ahsaniat/groundtruth-rag.git (push)
+
+$ git rev-parse origin/main
+08e3115e26ad6cc5b75ce0d3e39bfff892b920de
+$ git rev-parse main
+8ffc72aa75ab249e8aa94b294f2e673955929a37
+
+$ git log --oneline origin/main..main
+8ffc72a fix(ops): return 404 for actuator paths on the web port
+9c617d1 build: move to Spring Boot 4.2 and a least-privilege runtime role
+9060dd8 fix(api): make ingest status safe before the first run
+1279f41 fix(api): make startup ingest failure and empty corpus visible
+da92e29 fix(ops): enforce the loopback boundary
+13cb279 docs: record the design and architecture gates for phase 1
+9471816 fix(web): remove em dashes from interface copy
+23b88cc docs: rewrite README and docs in a plain technical voice
+
+$ git status --short
+ M reports/wp1-compose-config.txt
+?? reports/wp1-no-push.txt
