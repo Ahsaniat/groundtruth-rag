@@ -287,8 +287,14 @@ export default function EvalScreen({
                 <span>The {report.metrics.questions}</span>
                 <span>one row per question</span>
               </div>
-              <table className="eval-table">
-                <caption className="sr-only">Per-question evaluation results</caption>
+              <div
+                className="eval-table-wrap"
+                role="region"
+                aria-label="Evaluation questions"
+                tabIndex={0}
+              >
+                <table className="eval-table">
+                  <caption className="sr-only">Per-question evaluation results</caption>
                 <thead>
                   <tr>
                     <th scope="col">#</th>
@@ -326,8 +332,9 @@ export default function EvalScreen({
                       </tr>
                     );
                   })}
-                </tbody>
-              </table>
+                  </tbody>
+                </table>
+              </div>
               <div className="note-strip">
                 <span>
                   <b>ret</b> supporting document in top-k

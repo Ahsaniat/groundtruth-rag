@@ -1129,9 +1129,15 @@ td.q {
   min-width: 0;
 }
 
+.eval-table-wrap {
+  max-width: 100%;
+}
+
 .eval-table {
   table-layout: fixed;
+  width: 100%;
   margin-top: 2px;
+  min-width: 100%;
 }
 
 .eval-table th:nth-child(1),
@@ -1168,23 +1174,25 @@ td.q {
 .mk {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   font-family: var(--mono);
-  font-size: 8.5px;
-  letter-spacing: 0.03em;
-  color: var(--faint);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--pass);
 }
 
 .mk i {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--line-strong);
+  width: 8px;
+  height: 8px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--pass);
   display: inline-block;
 }
 
-.mk.pass i {
-  background: #dbe4d5;
-  border-color: #a9bda2;
+.mk.pass {
+  color: var(--pass);
 }
 
 .mk.fail {
@@ -1192,13 +1200,13 @@ td.q {
 }
 
 .mk.fail i {
-  background: var(--accent-soft);
-  border-color: #cf9f8e;
+  background: var(--fail);
 }
 
 .mk.na {
   color: var(--faint);
-  font-size: 8.5px;
+  font-size: 11px;
+  font-weight: 500;
 }
 
 .miss-list {
@@ -1575,16 +1583,12 @@ td.q {
   .eval-table th:nth-child(3),
   .eval-table th:nth-child(4),
   .eval-table th:nth-child(5) {
-    width: 26px;
+    width: 58px;
   }
 
   .eval-table th:nth-child(6),
   .eval-table td:nth-child(6) {
-    width: 40px;
-  }
-
-  .mark-text {
-    display: none;
+    width: 42px;
   }
 
   .colophon {
@@ -1597,6 +1601,16 @@ td.q {
     text-align: left;
   }
 
+}
+
+@media (max-width: 640px) {
+  .eval-table-wrap {
+    overflow-x: auto;
+  }
+
+  .eval-table {
+    min-width: 560px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
