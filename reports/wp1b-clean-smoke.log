@@ -1,0 +1,20 @@
+# Clean-volume readiness and smoke, 2026-12-05T01:36:21Z
+
+$ curl -s http://localhost:8080/actuator/health/readiness
+{"components":{"corpus":{"details":{"documents":10},"status":"UP"},"readinessState":{"status":"UP"}},"status":"UP"}
+HTTP 200
+
+$ bash scripts/smoke-test.sh
+health
+meta
+  docs: 10 chunks: 24 embedding: local-hash-384
+ingest is idempotent
+  scanned: 10 skipped: 10 chunksWritten: 0
+ask returns a cited, verified answer
+  answer: pgvector is a PostgreSQL extension that adds a vector column type, distance operators and approximate nearest neighbour indexes. The HNSW index builds a multi-l
+  citations: 1 faithfulness: 1.0
+evaluation produces a report
+  questions: 20 recall: 1.0 citationRecall: 0.95 faithfulness: 1.0
+  stored runs: 1
+PASS
+smoke exit=0

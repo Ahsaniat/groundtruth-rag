@@ -1,0 +1,10 @@
+# Rebuilt-stack boundary checks, 2026-12-05T01:36:34Z
+
+## GET /actuator/prometheus on the web port 3000
+HTTP 404
+## GET /api/meta through the web port 3000
+HTTP 200
+## preflight from https://evil.example
+HTTP 403
+## preflight from http://localhost:3000
+HTTP 200

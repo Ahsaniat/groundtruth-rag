@@ -1,0 +1,318 @@
+# Clean-volume acceptance, 2026-12-05T01:31:25Z
+
+$ docker compose -p groundtruth down -v
+ Volume groundtruth_pgdata  Removing
+ Volume groundtruth_pgdata  Removed
+
+$ docker compose -p groundtruth up -d --build
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.50kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 643B 0.0s done
+#2 DONE 0.1s
+
+#3 [embedding internal] load build definition from Dockerfile
+#3 transferring dockerfile: 398B 0.0s done
+#3 DONE 0.1s
+
+#4 [web internal] load build definition from Dockerfile
+#4 transferring dockerfile: 419B done
+#4 DONE 0.1s
+
+#5 [web internal] load metadata for docker.io/library/nginx:1.27-alpine
+#5 DONE 0.0s
+
+#6 [api internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#6 ...
+
+#7 [embedding internal] load metadata for docker.io/library/python:3.12-slim
+#7 DONE 2.3s
+
+#8 [embedding internal] load .dockerignore
+#8 transferring context: 2B done
+#8 DONE 0.0s
+
+#9 [embedding 1/3] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 DONE 0.0s
+
+#10 [embedding internal] load build context
+#10 transferring context: 42B done
+#10 DONE 0.0s
+
+#11 [embedding 2/3] WORKDIR /app
+#11 CACHED
+
+#12 [embedding 3/3] COPY embedding_service.py .
+#12 CACHED
+
+#13 [embedding] exporting to image
+#13 exporting layers done
+#13 writing image sha256:d37d4b7320e79bcae908c916a32202f946f7a250bb8b8d898c895bacb145f1f4 done
+#13 naming to docker.io/library/groundtruth-embedding done
+#13 DONE 0.0s
+
+#14 [api internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#14 DONE 2.6s
+
+#15 [web internal] load metadata for docker.io/library/node:22-alpine
+#15 ...
+
+#16 [embedding] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#15 [web internal] load metadata for docker.io/library/node:22-alpine
+#15 ...
+
+#6 [api internal] load metadata for docker.io/library/eclipse-temurin:21-jre
+#6 DONE 3.0s
+
+#17 [api internal] load .dockerignore
+#17 transferring context: 128B done
+#17 DONE 0.0s
+
+#15 [web internal] load metadata for docker.io/library/node:22-alpine
+#15 ...
+
+#18 [api stage-1 1/5] FROM docker.io/library/eclipse-temurin:21-jre@sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7
+#18 DONE 0.0s
+
+#19 [api build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#19 DONE 0.0s
+
+#20 [api internal] load build context
+#20 transferring context: 65.06kB 0.0s done
+#20 DONE 0.0s
+
+#21 [api build 2/6] WORKDIR /build
+#21 CACHED
+
+#22 [api build 3/6] COPY backend/pom.xml ./pom.xml
+#22 DONE 0.3s
+
+#15 [web internal] load metadata for docker.io/library/node:22-alpine
+#15 DONE 4.9s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#24 [web internal] load .dockerignore
+#24 transferring context: 2B done
+#24 DONE 0.0s
+
+#25 [web stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine
+#25 DONE 0.0s
+
+#26 [web internal] load build context
+#26 transferring context: 66.35MB 1.0s done
+#26 DONE 1.1s
+
+#25 [web stage-1 1/3] FROM docker.io/library/nginx:1.27-alpine
+#25 CACHED
+
+#27 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#27 resolve docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 0.1s done
+#27 sha256:026feb077a1c522e1539346e7b58803ea84a2e5a708fa0b323e5e268938e4554 6.72kB / 6.72kB done
+#27 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 1.05MB / 3.87MB 1.0s
+#27 sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694 6.41kB / 6.41kB done
+#27 sha256:6a0bf90f61533d4e81c50cde9fef48e29ee57f96ad8c8fe55b1d2dbeb234cb5f 1.72kB / 1.72kB done
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 0B / 56.25MB 1.0s
+#27 sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 0B / 1.26MB 1.0s
+#27 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.15MB / 3.87MB 1.4s
+#27 ...
+
+#28 [web stage-1 2/3] COPY nginx.conf /etc/nginx/conf.d/default.conf
+#28 DONE 0.6s
+
+#27 [web build 1/6] FROM docker.io/library/node:22-alpine@sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694
+#27 sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 3.87MB / 3.87MB 1.5s done
+#27 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.1s
+#27 sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434 0B / 446B 1.5s
+#27 extracting sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b 0.2s done
+#27 sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 1.05MB / 1.26MB 2.1s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 3.15MB / 56.25MB 2.4s
+#27 sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 1.26MB / 1.26MB 2.2s done
+#27 sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434 446B / 446B 2.2s done
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 7.34MB / 56.25MB 3.1s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 12.58MB / 56.25MB 3.5s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 16.78MB / 56.25MB 4.0s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 19.92MB / 56.25MB 4.4s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 23.07MB / 56.25MB 4.9s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 26.21MB / 56.25MB 5.2s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 29.36MB / 56.25MB 5.9s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 32.51MB / 56.25MB 6.4s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 35.65MB / 56.25MB 6.7s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 38.80MB / 56.25MB 7.1s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 41.94MB / 56.25MB 7.5s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 46.14MB / 56.25MB 8.0s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 49.28MB / 56.25MB 8.4s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 52.43MB / 56.25MB 8.7s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 56.25MB / 56.25MB 9.2s
+#27 sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 56.25MB / 56.25MB 9.4s done
+#27 extracting sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50
+#27 extracting sha256:cdf991752116e1db8f7390f74c097ce3799267df7a93b7518f48f20a9f8a1d50 1.8s done
+#27 extracting sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d
+#27 extracting sha256:8082ec7f613b8b9d7918af3a537a4e14d29685df4bc86ecb1ad6f5f765c6921d 0.2s done
+#27 extracting sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434
+#27 extracting sha256:b07246eedb323ef6553d47ba6580f79fa8c9ef662eb0d8b11a570f1e3cf7a434 done
+#27 DONE 12.4s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#29 [web build 2/6] WORKDIR /app
+#29 DONE 0.9s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#30 [web build 3/6] COPY package.json package-lock.json ./
+#30 DONE 0.3s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#31 [web build 4/6] RUN npm ci --no-audit --no-fund
+#31 5.395 
+#31 5.395 added 69 packages in 4s
+#31 5.395 npm notice
+#31 5.395 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#31 5.395 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#31 5.395 npm notice To update run: npm install -g npm@12.2.3
+#31 5.395 npm notice
+#31 DONE 6.0s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#32 [web build 5/6] COPY . .
+#32 DONE 6.4s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#33 [web build 6/6] RUN npm run build
+#33 0.923 
+#33 0.923 > groundtruth-dashboard@0.1.0 build
+#33 0.923 > tsc --noEmit && vite build
+#33 0.923 
+#33 2.843 vite v6.4.6 building for production...
+#33 2.902 transforming...
+#33 3.609 ✓ 34 modules transformed.
+#33 3.818 rendering chunks...
+#33 3.825 computing gzip size...
+#33 3.833 dist/index.html                   0.57 kB │ gzip:  0.34 kB
+#33 3.833 dist/assets/index-CT7NyzSL.css   10.41 kB │ gzip:  3.00 kB
+#33 3.833 dist/assets/index-BqQWz_5O.js   238.69 kB │ gzip: 74.11 kB
+#33 3.833 ✓ built in 963ms
+#33 DONE 4.3s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#34 [web stage-1 3/3] COPY --from=build /app/dist /usr/share/nginx/html
+#34 DONE 0.7s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#35 [web] exporting to image
+#35 exporting layers 0.1s done
+#35 writing image sha256:faedeb9cb1e9ff6272b8f2537317b2ad2b1b11674266e6653edc4d952b4971fd 0.1s done
+#35 naming to docker.io/library/groundtruth-web 0.0s done
+#35 DONE 0.3s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 ...
+
+#36 [web] resolving provenance for metadata file
+#36 DONE 0.0s
+
+#23 [api build 4/6] RUN mvn -B -q -Dmaven.test.skip=true dependency:go-offline || true
+#23 DONE 237.6s
+
+#37 [api build 5/6] COPY backend/src ./src
+#37 DONE 0.3s
+
+#38 [api build 6/6] RUN mvn -B -q -Dmaven.test.skip=true package
+#38 DONE 10.0s
+
+#39 [api stage-1 2/5] WORKDIR /app
+#39 CACHED
+
+#40 [api stage-1 3/5] RUN apt-get update     && apt-get install -y --no-install-recommends curl     && apt-get clean     && mkdir -p /app/reports
+#40 CACHED
+
+#41 [api stage-1 4/5] COPY --from=build /build/target/groundtruth-0.1.0.jar ./app.jar
+#41 DONE 0.4s
+
+#42 [api stage-1 5/5] COPY corpus ./corpus
+#42 DONE 0.3s
+
+#43 [api] exporting to image
+#43 exporting layers
+#43 exporting layers 0.2s done
+#43 writing image sha256:cb3ca1151d99f8e7c924ccc83e7a7ab159d1f8fa10ed753bffc46790b28d0f14 done
+#43 naming to docker.io/library/groundtruth-api 0.0s done
+#43 DONE 0.3s
+
+#44 [api] resolving provenance for metadata file
+#44 DONE 0.0s
+ groundtruth-embedding  Built
+ groundtruth-api  Built
+ groundtruth-web  Built
+ Network groundtruth_default  Creating
+ Network groundtruth_default  Created
+ Volume groundtruth_pgdata  Creating
+ Volume groundtruth_pgdata  Created
+ Container groundtruth-embedding-1  Creating
+ Container groundtruth-db-1  Creating
+ Container groundtruth-db-1  Created
+ Container groundtruth-embedding-1  Created
+ Container groundtruth-api-1  Creating
+ Container groundtruth-api-1  Created
+ Container groundtruth-web-1  Creating
+ Container groundtruth-web-1  Created
+ Container groundtruth-db-1  Starting
+ Container groundtruth-embedding-1  Starting
+ Container groundtruth-db-1  Started
+ Container groundtruth-embedding-1  Started
+ Container groundtruth-db-1  Waiting
+ Container groundtruth-embedding-1  Waiting
+ Container groundtruth-embedding-1  Healthy
+ Container groundtruth-db-1  Healthy
+ Container groundtruth-api-1  Starting
+ Container groundtruth-api-1  Started
+ Container groundtruth-api-1  Waiting
+ Container groundtruth-api-1  Healthy
+ Container groundtruth-web-1  Starting
+ Container groundtruth-web-1  Started
+
+$ docker compose -p groundtruth ps
+NAME                      IMAGE                    COMMAND                  SERVICE     CREATED          STATUS                                     PORTS
+groundtruth-api-1         groundtruth-api          "java -XX:MaxRAMPerc…"   api         34 seconds ago   Up 12 seconds (healthy)                    127.0.0.1:8080->8080/tcp
+groundtruth-db-1          pgvector/pgvector:pg16   "docker-entrypoint.s…"   db          34 seconds ago   Up 33 seconds (healthy)                    127.0.0.1:5433->5432/tcp
+groundtruth-embedding-1   groundtruth-embedding    "python embedding_se…"   embedding   34 seconds ago   Up 33 seconds (healthy)                    127.0.0.1:8090->8080/tcp
+groundtruth-web-1         groundtruth-web          "/docker-entrypoint.…"   web         33 seconds ago   Up Less than a second (health: starting)   127.0.0.1:3000->80/tcp
+
+$ docker compose -p groundtruth images
+CONTAINER                 REPOSITORY              TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+groundtruth-api-1         groundtruth-api         latest              linux/amd64         cb3ca1151d99        356MB               54 seconds ago
+groundtruth-db-1          pgvector/pgvector       pg16                linux/amd64         b0108689bf51        456MB               292 years ago
+groundtruth-embedding-1   groundtruth-embedding   latest              linux/amd64         d37d4b7320e7        119MB               5 minutes ago
+groundtruth-web-1         groundtruth-web         latest              linux/amd64         faedeb9cb1e9        48.5MB              4 minutes ago
+
+$ docker compose -p groundtruth logs api | grep -E "Starting GroundTruth|Migrating schema|Successfully applied|ingest finished"
+api-1  | {"@timestamp":"2026-12-05T01:36:05.587248604Z","@version":"1","message":"Starting GroundTruthApplication v0.1.0 using Java 21.0.13.1 with PID 1 (/app/app.jar started by ubuntu in /app)","logger_name":"dev.softwarefarm.groundtruth.GroundTruthApplication","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+api-1  | {"@timestamp":"2026-12-05T01:36:09.112983052Z","@version":"1","message":"Migrating schema \"public\" to version \"1 - init\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+api-1  | {"@timestamp":"2026-12-05T01:36:09.670412256Z","@version":"1","message":"Migrating schema \"public\" to version \"2 - runtime role\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+api-1  | {"@timestamp":"2026-12-05T01:36:09.798885316Z","@version":"1","message":"Successfully applied 2 migrations to schema \"public\", now at version v2 (execution time 00:00.424s)","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+api-1  | {"@timestamp":"2026-12-05T01:36:12.432328616Z","@version":"1","message":"ingest finished scanned=10 inserted=10 updated=0 skipped=0 chunks=24 ms=721","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+api-1  | {"@timestamp":"2026-12-05T01:36:21.519447832Z","@version":"1","message":"ingest finished scanned=10 inserted=0 updated=0 skipped=10 chunks=0 ms=4","logger_name":"dev.softwarefarm.groundtruth.ingest.IngestService","thread_name":"http-nio-8080-exec-9","level":"INFO","level_value":20000,"service":"groundtruth"}
+
+$ docker exec groundtruth-db-1 psql -U groundtruth -d groundtruth -Atc "select current_user, pg_get_userbyid(datdba) from pg_database where datname=current_database();"
+groundtruth|groundtruth
+
+$ docker exec groundtruth-db-1 psql -U groundtruth -d groundtruth -Atc "select rolname, rolsuper, rolcreatedb, rolcreaterole from pg_roles where rolname = 'groundtruth_app';"
+groundtruth_app|f|f|f
