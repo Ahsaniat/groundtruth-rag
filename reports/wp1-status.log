@@ -1,0 +1,8 @@
+GET /api/status (the path the Designer used):
+{"error":"not_found","message":"No endpoint at this path"}
+HTTP 404
+GET /api/ingest/status (real endpoint):
+HTTP 200
+POST /api/meta (wrong method):
+{"error":"method_not_allowed","message":"Method not allowed for this path"}
+HTTP 405
