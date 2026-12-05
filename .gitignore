@@ -8,3 +8,5 @@ frontend/dist/
 reports/playwright-report/
 reports/playwright-results/
 .DS_Store
+__pycache__/
+*.pyc
