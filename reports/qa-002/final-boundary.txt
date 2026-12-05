@@ -1,0 +1,26 @@
+== git ==
+08edd40e33180642decbbea9e1f49979889bf037
+08e3115e26ad6cc5b75ce0d3e39bfff892b920de
+ M reports/shots/fieldnotes-ask-1440.png
+ M reports/shots/fieldnotes-ask-360.png
+ M reports/shots/fieldnotes-ask-768.png
+ M reports/shots/fieldnotes-corpus-1440.png
+ M reports/shots/fieldnotes-corpus-360.png
+ M reports/shots/fieldnotes-corpus-768.png
+ M reports/shots/fieldnotes-eval-1440.png
+ M reports/shots/fieldnotes-eval-360.png
+ M reports/shots/fieldnotes-eval-768.png
+ M reports/wp2b-overflow.txt
+== ports ==
+4
+== boundary fresh ==
+evil=403
+good=200
+actuator3000=404
+healthdetailless={"groups":["liveness","readiness"],"status":"UP"}
+127origin=403
+== served title ==
+<title>GroundTruth: Field Notes</title>
+== runtime role ==
+groundtruth|1
+groundtruth_app|10

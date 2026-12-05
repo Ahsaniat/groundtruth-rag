@@ -1,0 +1,24 @@
+== ask ==
+200
+keys: ['answer', 'citations', 'latencyMs', 'question', 'retrieval', 'verifier']
+answer_len: 263
+citations: 1
+first_citation_keys: ['chunkId', 'docSlug', 'docTitle', 'heading', 'score', 'snippet']
+allSupported: None faithfulness: None
+first_cit: {'chunkId': '184b1500-e8ad-3994-897b-1f35cbc1b7c8', 'documentId': None, 'score': 0.333, 'supported': None}
+== empty question ==
+400
+{"message":"question must not be blank","error":"invalid_request"}
+== 3001 chars ==
+400
+{"message":"question size must be between 0 and 3000","error":"invalid_request"}
+== topK 0 ==
+400
+== topK 21 ==
+400
+== topK 1000 ==
+400
+== invalid uuid run ==
+400
+== missing run ==
+404

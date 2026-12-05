@@ -1,0 +1,33 @@
+== compose ports ==
+4
+== evil preflight ==
+403
+== localhost preflight ==
+200
+== actuator prometheus on :3000 ==
+404
+== actuator health on :3000 ==
+404
+== api/meta ==
+200
+== readiness details ==
+{"components":{"corpus":{"details":{"documents":10},"status":"UP"},"readinessState":{"status":"UP"}},"status":"UP"}
+== health ==
+{"groups":["liveness","readiness"],"status":"UP"}
+== 127.0.0.1:3000 POST ask with newman-style no Origin ==
+200
+{"question":"What is HNSW?","answer":"The HNSW index builds a multi-layer graph for approximate nearest neighbour search and gives good recall with low latency; its main build parameters are m, the nu
+== unknown path ==
+404
+== wrong method ==
+405
+== preflight Origin http://127.0.0.1:3000 ==
+403
+== actual POST Origin http://127.0.0.1:3000 ==
+403
+== GET meta Origin 127.0.0.1 ==
+403
+== F11 empty corpus dir test (api container exec) ==
+chunking-strategies.md
+citation-grounding.md
+docker-compose-local-stack.md
