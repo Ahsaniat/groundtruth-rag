@@ -1,104 +1,109 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "./api";
 import type { IngestStatus, Meta } from "./types";
-import AskPanel from "./components/AskPanel";
-import EvalPanel from "./components/EvalPanel";
-import IngestPanel from "./components/IngestPanel";
-import { ErrorNote } from "./components/ui";
+import AskScreen from "./components/AskScreen";
+import CorpusScreen from "./components/CorpusScreen";
+import EvalScreen from "./components/EvalScreen";
+import { ErrorNote, formatDay } from "./components/shared";
+
+type Screen = "ask" | "corpus" | "eval";
+
+const NAV: { id: Screen; label: string; testId: string }[] = [
+  { id: "ask", label: "Ask", testId: "nav-ask" },
+  { id: "corpus", label: "Corpus", testId: "nav-corpus" },
+  { id: "eval", label: "Evaluation", testId: "nav-eval" }
+];
 
 export default function App() {
+  const [screen, setScreen] = useState<Screen>("ask");
   const [meta, setMeta] = useState<Meta | null>(null);
   const [status, setStatus] = useState<IngestStatus | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const refresh = useCallback(async () => {
-    const [nextMeta, nextStatus] = await Promise.all([api.meta(), api.status()]);
-    setMeta(nextMeta);
-    setStatus(nextStatus);
+    try {
+      const [nextMeta, nextStatus] = await Promise.all([api.meta(), api.status()]);
+      setMeta(nextMeta);
+      setStatus(nextStatus);
+      setError(null);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Cannot reach the API");
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   useEffect(() => {
-    refresh().catch((e) => setError(e instanceof Error ? e.message : "Cannot reach the API"));
+    refresh();
   }, [refresh]);
 
+  const online = Boolean(meta) && !error;
+
   return (
-    <div className="app">
-      <header className="topbar">
-        <div className="brand">
-          <span className="brand-mark" aria-hidden="true">
-            GT
-          </span>
-          <div>
-            <h1>GroundTruth</h1>
-            <p>Citation-grounded RAG, with a verifier and a measured gold set.</p>
+    <div className="shell">
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+
+      <header className="masthead">
+        <div className="masthead-in">
+          <div className="wordmark">
+            <b>GroundTruth</b>
+            <span>Field notes</span>
+          </div>
+          <nav className="nav" aria-label="Sections">
+            {NAV.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                data-testid={item.testId}
+                className={screen === item.id ? "current" : undefined}
+                aria-current={screen === item.id ? "page" : undefined}
+                onClick={() => setScreen(item.id)}
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+          <div className="mast-meta" aria-live="polite">
+            <i className={online ? "on" : "off"} aria-hidden="true" />
+            <b>{loading ? "Connecting" : online ? "API online" : "API offline"}</b>
+            {meta && (
+              <span className="extra">
+                {" "}
+                / {meta.documentCount} docs / {meta.chunkCount} chunks
+              </span>
+            )}
           </div>
         </div>
-        <nav aria-label="Sections">
-          <a href="#ask">Ask</a>
-          <a href="#evaluate">Evaluate</a>
-          <a href="#ingest">Corpus</a>
-        </nav>
-      </header>
-
-      <div className="status-strip">
-        <span className="live-dot" aria-hidden="true" />
-        <span>{meta ? "API online" : "Connecting"}</span>
-        <span className="divider" />
-        <span>
-          {meta ? `${meta.documentCount} documents · ${meta.chunkCount} chunks` : "n/a"}
-        </span>
-        <span className="divider" />
-        <span>{meta ? `embedding ${meta.embeddingModel}` : "n/a"}</span>
-        <span className="divider" />
-        <span>{meta ? `answers: ${meta.llmConfigured ? "LLM" : "extractive baseline"}` : "n/a"}</span>
-        <span className="strip-right">
-          <a href="/actuator/prometheus" target="_blank" rel="noreferrer">
-            metrics
-          </a>
-          <a href="/actuator/health" target="_blank" rel="noreferrer">
-            health
-          </a>
-        </span>
-      </div>
-
-      {error && <ErrorNote message={error} />}
-
-      <main>
-        <AskPanel />
-        <div className="two-col">
-          <IngestPanel status={status} meta={meta} onRefresh={refresh} />
-          <section className="card about-card">
-            <p className="kicker">How it works</p>
-            <h2>Every sentence carries its evidence</h2>
-            <ol className="pipeline">
-              <li>
-                <strong>Ingest</strong>: heading-aware chunks, embedded and upserted by content hash.
-              </li>
-              <li>
-                <strong>Retrieve</strong>: Postgres full-text plus pgvector, fused with reciprocal rank
-                fusion and reranked on query coverage.
-              </li>
-              <li>
-                <strong>Answer</strong>: extractive baseline by default; any OpenAI-compatible model via
-                <code> ANSWER_MODE=llm</code>.
-              </li>
-              <li>
-                <strong>Verify</strong>: each sentence is checked against the chunk it cites; weak or
-                uncited claims are flagged.
-              </li>
-              <li>
-                <strong>Evaluate</strong>: 20 gold questions produce faithfulness and recall, exported as
-                Markdown and JSON.
-              </li>
-            </ol>
-          </section>
+        <div className="issue">
+          <span>{formatDay(new Date())}</span>
+          <span>Local stack / extractive answers / CC0 corpus</span>
         </div>
-        <EvalPanel />
+      </header>
+      <div className="rule" />
+
+      <main id="main">
+        {error && (
+          <div className="main-error">
+            <ErrorNote message={error} />
+            <button className="quiet" type="button" onClick={refresh}>
+              Retry
+            </button>
+          </div>
+        )}
+
+        {screen === "ask" && <AskScreen meta={meta} />}
+        {screen === "corpus" && <CorpusScreen status={status} meta={meta} onRefresh={refresh} />}
+        {screen === "eval" && <EvalScreen meta={meta} status={status} />}
       </main>
 
-      <footer className="footer">
-        <span>GroundTruth Phase 1 · Spring Boot 3 / Java 21 · PostgreSQL + pgvector · React</span>
-        <span>Free and local by default. No data leaves the stack unless you configure an LLM endpoint.</span>
+      <footer className="site-footer">
+        <span>
+          GroundTruth Phase 1 / Spring Boot 4.2 / Java 21 / PostgreSQL + pgvector / React
+        </span>
+        <span>Local by default. No data leaves the stack unless you configure an LLM endpoint.</span>
       </footer>
     </div>
   );
