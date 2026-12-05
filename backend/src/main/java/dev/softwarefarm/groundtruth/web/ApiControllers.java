@@ -9,7 +9,10 @@ import dev.softwarefarm.groundtruth.eval.EvalService;
 import dev.softwarefarm.groundtruth.ingest.IngestService;
 import dev.softwarefarm.groundtruth.model.Models.*;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,8 +43,11 @@ public class ApiControllers {
         this.chunks = chunks;
     }
 
-    public record AskRequest(@NotBlank String question, Integer topK) {}
-    public record EvalRequest(Integer topK) {}
+    public record AskRequest(
+            @NotBlank @Size(max = 3000) String question,
+            @Min(1) @Max(20) Integer topK) {}
+
+    public record EvalRequest(@Min(1) @Max(20) Integer topK) {}
 
     @PostMapping("/ingest")
     public IngestStats ingest() {
@@ -59,7 +65,7 @@ public class ApiControllers {
     }
 
     @PostMapping("/eval/run")
-    public EvalReport runEval(@RequestBody(required = false) EvalRequest request) {
+    public EvalReport runEval(@Valid @RequestBody(required = false) EvalRequest request) {
         return eval.run(request == null ? null : request.topK());
     }
 

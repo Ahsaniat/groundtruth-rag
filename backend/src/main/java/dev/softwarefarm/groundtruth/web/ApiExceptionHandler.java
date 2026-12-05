@@ -4,10 +4,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.Map;
@@ -40,6 +42,18 @@ public class ApiExceptionHandler {
                 .findFirst().map(f -> f.getField() + " " + f.getDefaultMessage())
                 .orElse("invalid request");
         return ResponseEntity.badRequest().body(Map.of("error", "invalid_request", "message", message));
+    }
+
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<Map<String, String>> invalidPath(MethodArgumentTypeMismatchException e) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("error", "invalid_request", "message", "Invalid path parameter"));
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<Map<String, String>> unreadableBody(HttpMessageNotReadableException e) {
+        return ResponseEntity.badRequest()
+                .body(Map.of("error", "invalid_request", "message", "Malformed request body"));
     }
 
     @ExceptionHandler({IllegalArgumentException.class, IllegalStateException.class})

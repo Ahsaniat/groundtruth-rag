@@ -48,7 +48,8 @@ public class EvalService {
 
     public EvalReport run(Integer requestedTopK) {
         List<GoldQuestion> gold = loadGold();
-        int topK = requestedTopK == null ? properties.retrieval().topK() : requestedTopK;
+        int topK = requestedTopK == null ? properties.retrieval().topK()
+                : Math.max(1, Math.min(requestedTopK, 20));
         List<QuestionResult> results = new ArrayList<>(gold.size());
 
         for (GoldQuestion q : gold) {

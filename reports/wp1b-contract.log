@@ -1,0 +1,67 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< dev.softwarefarm:groundtruth >--------------------
+[INFO] Building GroundTruth 0.1.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ groundtruth ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ groundtruth ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 26 source files with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ groundtruth ---
+[INFO] Copying 1 resource from src/test/resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ groundtruth ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ groundtruth ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running dev.softwarefarm.groundtruth.web.ApiContractTest
+07:29:14.443 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration dev.softwarefarm.groundtruth.GroundTruthApplication for test class dev.softwarefarm.groundtruth.web.ApiContractTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.0)
+
+{"@timestamp":"2026-12-05T07:29:15.002546976+06:00","@version":"1","message":"Starting ApiContractTest using Java 21.0.13.1 with PID 1050360 (started by ahsan in /home/ahsan/artemis/projects/groundtruth/backend)","logger_name":"dev.softwarefarm.groundtruth.web.ApiContractTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:15.016082126+06:00","@version":"1","message":"No active profile set, falling back to 1 default profile: \"default\"","logger_name":"dev.softwarefarm.groundtruth.web.ApiContractTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:15.173872856+06:00","@version":"1","message":"HV000001: Hibernate Validator 9.1.6.Final","logger_name":"org.hibernate.validator.internal.util.Version","thread_name":"background-preinit","level":"INFO","level_value":20000,"service":"groundtruth"}
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/home/ahsan/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.17/byte-buddy-agent-1.18.17.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+{"@timestamp":"2026-12-05T07:29:17.069699106+06:00","@version":"1","message":"\n\nUsing generated security password: ecd98263-6b23-42ed-9277-f2bfcad8eacd\n\nThis generated password is for development use only. Your security configuration must be updated before running your application in production.\n","logger_name":"org.springframework.boot.security.autoconfigure.UserDetailsServiceAutoConfiguration","thread_name":"main","level":"WARN","level_value":30000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:17.10111618+06:00","@version":"1","message":"Initializing Spring TestDispatcherServlet ''","logger_name":"org.springframework.boot.test.mock.web.SpringBootMockServletContext","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:17.102314967+06:00","@version":"1","message":"Initializing Servlet ''","logger_name":"org.springframework.test.web.servlet.TestDispatcherServlet","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:17.106750086+06:00","@version":"1","message":"Completed initialization in 2 ms","logger_name":"org.springframework.test.web.servlet.TestDispatcherServlet","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:17.162885449+06:00","@version":"1","message":"Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager","logger_name":"org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer$InitializeUserDetailsManagerConfigurer","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:29:17.329277282+06:00","@version":"1","message":"Started ApiContractTest in 2.817 seconds (process running for 3.848)","logger_name":"dev.softwarefarm.groundtruth.web.ApiContractTest","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.932 s -- in dev.softwarefarm.groundtruth.web.ApiContractTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.016 s
+[INFO] Finished at: 2026-12-05T07:29:18+06:00
+[INFO] ------------------------------------------------------------------------
