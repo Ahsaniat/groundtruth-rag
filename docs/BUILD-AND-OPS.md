@@ -2,12 +2,15 @@
 
 ## What runs
 
-| Service | Image | Port | Purpose |
+Every published port is bound to loopback. Docker rejects connections from other hosts even when the
+host has a public interface.
+
+| Service | Image | Host binding | Purpose |
 |---|---|---|---|
-| `db` | `pgvector/pgvector:pg16` | 5433 → 5432 | PostgreSQL 16 with pgvector |
-| `embedding` | built from `embedding-service/` | 8090 → 8080 | OpenAI-compatible hashing embedder |
-| `api` | built from `backend/Dockerfile` | 8080 | Spring Boot 3 / Java 21 |
-| `web` | built from `frontend/Dockerfile` | 3000 → 80 | nginx + React build |
+| `db` | `pgvector/pgvector:pg16` | `127.0.0.1:5433` → 5432 | PostgreSQL 16 with pgvector |
+| `embedding` | built from `embedding-service/` | `127.0.0.1:8090` → 8080 | OpenAI-compatible hashing embedder |
+| `api` | built from `backend/Dockerfile` | `127.0.0.1:8080` → 8080 | Spring Boot API on Java 21 |
+| `web` | built from `frontend/Dockerfile` | `127.0.0.1:3000` → 80 | nginx + React build |
 
 Named volume `groundtruth_pgdata` holds the database. `./reports` is bind-mounted into the API so
 evaluation reports appear on the host. The API container runs as uid 1000; on Linux make sure
@@ -68,10 +71,17 @@ Metrics: `groundtruth_ask_requests_total`, `groundtruth_ask_latency_seconds`,
 
 ## Security and cost
 
-No paid service is required and no data leaves the stack by default. The embedding service and
-database are only exposed on localhost ports. If an LLM endpoint is configured, questions and
-retrieved chunks are sent to that provider. The API has no authentication in Phase 1; do not expose
-port 8080 publicly without adding auth and TLS.
+No paid service is required and no data leaves the stack by default. The database, embedding
+service, API and web server are all published on `127.0.0.1` only. nginx proxies `/api/` and nothing
+else: `/actuator/` on port 3000 returns 404, and Actuator health returns status without details.
+Prometheus metrics stay on the API port on loopback.
+
+The API has no authentication in Phase 1. Do not change the bind address or expose port 8080 or
+3000 beyond loopback without adding authentication and TLS first. CORS allows only the origins in
+`CORS_ALLOWED_ORIGINS` (default `http://localhost:3000,http://localhost:5173`); it is not a
+substitute for authentication.
+
+If an LLM endpoint is configured, questions and retrieved chunks are sent to that provider.
 
 ## Measured results
 

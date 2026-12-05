@@ -1,0 +1,23 @@
+# Docker Compose published ports after F1
+# command: docker compose config
+# date: 2026-12-05
+
+45:        published: "8080"
+46-        protocol: tcp
+47-    volumes:
+48-      - type: bind
+--
+72:        published: "5433"
+73-        protocol: tcp
+74-    volumes:
+75-      - type: volume
+--
+101:        published: "8090"
+102-        protocol: tcp
+103-  web:
+104-    build:
+--
+117:        published: "3000"
+118-        protocol: tcp
+119-networks:
+120-  default:

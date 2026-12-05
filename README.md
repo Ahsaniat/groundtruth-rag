@@ -63,6 +63,10 @@ docker compose up -d --build
 
 Open **http://localhost:3000**. The API is on **http://localhost:8080**.
 
+All four Compose ports are bound to `127.0.0.1`, not to every host interface. The web server proxies
+`/api/` only; Actuator is not reachable through port 3000. CORS accepts only the origins listed in
+`CORS_ALLOWED_ORIGINS` (default `http://localhost:3000,http://localhost:5173`).
+
 The API ingests the seeded corpus on startup: 10 documents become 24 chunks. Run the acceptance
 checks and the demo:
 
@@ -178,8 +182,8 @@ The dashboard shows the metrics, the per-question table, and a download link.
 | `GET` | `/api/eval/runs` | recent runs and metrics |
 | `GET` | `/api/eval/runs/{id}` | one run with Markdown |
 | `GET` | `/api/eval/runs/{id}/report` | Markdown report |
-| `GET` | `/actuator/health` | health |
-| `GET` | `/actuator/prometheus` | Prometheus metrics |
+| `GET` | `/actuator/health` | health on the API port, status only |
+| `GET` | `/actuator/prometheus` | Prometheus metrics on the API port, not through the web port |
 
 Example:
 
@@ -205,6 +209,7 @@ All settings are environment variables. The defaults work with Compose.
 | `RETRIEVAL_VECTOR_K` / `RETRIEVAL_LEXICAL_K` | `30` | first-stage candidates per retriever |
 | `RETRIEVAL_RRF_K` | `60` | RRF constant |
 | `INGEST_ON_STARTUP` | `true` in Compose | seed the corpus automatically |
+| `CORS_ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:5173` | comma-separated browser origins allowed to call `/api/**` |
 
 The bundled embedding service is a deterministic lexical embedder over hashed unigrams and
 bigrams, not a neural model. It exists so the demo runs offline with no downloads. To use a real

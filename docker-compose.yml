@@ -8,7 +8,7 @@ services:
       POSTGRES_USER: groundtruth
       POSTGRES_PASSWORD: groundtruth
     ports:
-      - "5433:5432"
+      - "127.0.0.1:5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -23,7 +23,7 @@ services:
       EMBEDDING_DIM: 384
       EMBEDDING_MODEL: local-hash-384
     ports:
-      - "8090:8080"
+      - "127.0.0.1:8090:8080"
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=2)"]
       interval: 5s
@@ -50,8 +50,9 @@ services:
       CORPUS_DIR: /app/corpus
       REPORTS_DIR: /app/reports
       INGEST_ON_STARTUP: "true"
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://localhost:5173}
     ports:
-      - "8080:8080"
+      - "127.0.0.1:8080:8080"
     volumes:
       - ./reports:/app/reports
     depends_on:
@@ -69,7 +70,7 @@ services:
   web:
     build: ./frontend
     ports:
-      - "3000:80"
+      - "127.0.0.1:3000:80"
     depends_on:
       api:
         condition: service_healthy
