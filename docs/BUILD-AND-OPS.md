@@ -43,8 +43,13 @@ bash scripts/demo.sh
 The same checks run in CI (`.github/workflows/ci.yml`) on every push and pull request. Locally:
 
 ```bash
-cd backend && ./mvnw -B -ntp verify    # unit, Testcontainers integration, MockMvc contract
-cd frontend && npm ci && npm run build # tsc --noEmit and the production bundle
+cd backend && ./mvnw -B -ntp verify     # unit, Testcontainers integration, MockMvc contract
+cd frontend && npm ci && npm run build  # tsc --noEmit and the production bundle
+
+# With the Compose stack running at localhost:3000:
+cd frontend
+npx playwright install chromium
+npm run test:e2e                        # 360, 768 and 1440 smoke plus axe
 ```
 
 The backend suite needs JDK 21 and Docker for the Testcontainers database. It uses no external

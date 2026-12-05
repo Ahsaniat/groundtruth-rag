@@ -4,4 +4,6 @@ frontend/dist/
 .env
 *.log
 !reports/*.log
+reports/playwright-report/
+reports/playwright-results/
 .DS_Store
