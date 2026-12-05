@@ -1,0 +1,39 @@
+# WP2a live browser check
+
+Date: 2026-12-05
+URL: `http://localhost:3000/`
+Browser: OpenMausBot built-in browser, manual check. This is not a Playwright test and no screenshots were taken.
+
+## Ask
+
+The page loaded with `API online / 10 docs / 24 chunks`. The question input held the demo question and top-k defaulted to 6. Clicking `Ask the corpus` returned:
+
+- verdict: `2 of 2 supported / 0 flagged`
+- answer sentences: 2, both `supported / 1.000`
+- citations: 1, `Vector Search with pgvector`, chunk `184b1500`, score `0.313`
+- retrieval trace: 6 rows, with vector, lexical and rerank scores
+- `data-testid` hooks present: `nav-ask`, `nav-corpus`, `nav-eval`, `question`, `ask-button`, `answer`, `verdict`, `evidence`, `trace-table`
+
+## Corpus
+
+The screen showed `10 documents, 24 chunks.`, `doc-count` = 10, and 10 document rows, starting with `Chunking Strategies for Retrieval`. The last-run block showed the real run id, duration, inserted, updated, skipped and chunks-written values. Clicking `Re-index the corpus` returned:
+
+```text
+Re-index complete: 0 inserted, 0 updated, 10 unchanged, 0 chunks written in 17 ms.
+```
+
+The last-run block updated to `RUN 4 / 5 DECEMBER 2026 AT 01:59 UTC`.
+
+## Evaluation
+
+Clicking `Run the gold set` produced:
+
+- metrics: `100%` retrieval recall, `95%` citation recall, `100%` faithfulness, `90%` expected term, `72 ms` mean latency
+- per-question table: 20 rows
+- misses: `q11 / term` and `q15 / citation + term`
+- report link: `/api/eval/runs/20a1bd4a-d26c-4b53-8ae8-a858011b85d3/report`
+- run block: 20 questions, top-k 6, 10 docs / 24 chunks, 2 runs recorded
+
+## Residual issue
+
+Loading the same app at `http://127.0.0.1:3000` and pressing Ask returned `403` from `POST /api/ask`. The browser sent `Origin: http://127.0.0.1:3000`, which is not in the backend CORS allowlist (`http://localhost:3000` and `http://localhost:5173`). The app works at the documented `localhost` origin. Fixing the alias requires a backend CORS default change, which is outside this package's no-backend-change scope.
