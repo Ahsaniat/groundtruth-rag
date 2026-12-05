@@ -211,3 +211,6 @@ After the run, `docker compose -p groundtruth down` stopped the containers and k
 - No push, remote write, deploy or publish was performed.
 - The integration test runs as the container user, so it proves the schema and data path, not the non-owner grant path. The non-owner role was proven on the fresh Compose volume in section 5.
 - The UI was not changed. `frontend` was only built.
+- F11 (Medium) remains open: an ingest or corpus failure can still return a 400 whose message contains
+  the absolute corpus path. Validation and malformed-body handling were added; path sanitizing was not
+  in this package.
