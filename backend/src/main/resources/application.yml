@@ -52,6 +52,14 @@ management:
   endpoint:
     health:
       show-details: never
+      probes:
+        enabled: true
+      group:
+        liveness:
+          include: livenessState
+        readiness:
+          include: readinessState,corpus
+          show-details: always
   metrics:
     tags:
       application: groundtruth

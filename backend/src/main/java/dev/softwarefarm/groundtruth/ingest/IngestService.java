@@ -43,6 +43,7 @@ public class IngestService {
     private final Counter inserted;
     private final Counter updated;
     private final Counter skipped;
+    private volatile String lastIngestError;
 
     public IngestService(AppProperties properties, DocumentRepository documents, ChunkRepository chunks,
                          EmbeddingClient embeddings, Chunker chunker, TransactionTemplate tx,
@@ -60,6 +61,22 @@ public class IngestService {
     }
 
     public synchronized IngestStats ingest() {
+        try {
+            IngestStats stats = runIngest();
+            lastIngestError = null;
+            return stats;
+        } catch (RuntimeException e) {
+            lastIngestError = e.getMessage();
+            throw e;
+        }
+    }
+
+    /** Null when the last completed ingest succeeded. */
+    public String lastIngestError() {
+        return lastIngestError;
+    }
+
+    private IngestStats runIngest() {
         Instant started = Instant.now();
         Path corpus = Path.of(properties.corpusDir());
         if (!Files.isDirectory(corpus)) {

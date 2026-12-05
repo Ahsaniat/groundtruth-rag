@@ -1,0 +1,12 @@
+readiness:
+{"status":"DOWN","components":{"corpus":{"status":"DOWN","details":{"reason":"corpus has no documents","documents":0}},"readinessState":{"status":"UP"}}}
+HTTP 503
+liveness:
+{"status":"UP"}
+HTTP 200
+health:
+{"status":"DOWN","groups":["liveness","readiness"]}
+HTTP 503
+ingest status:
+{"documentCount":0,"chunkCount":0,"documents":[]}
+HTTP 200

@@ -21,11 +21,17 @@ evaluation reports appear on the host. The API container runs as uid 1000; on Li
 ```bash
 docker compose up -d --build
 docker compose ps
-curl -s localhost:8080/actuator/health
+curl -s localhost:8080/actuator/health/readiness
 ```
 
 The API waits for the database and embedding service health checks, runs Flyway, then ingests the
 corpus. First startup takes roughly 30 to 60 seconds on a warm image cache. Open http://localhost:3000.
+
+Readiness is not liveness. Liveness answers whether the process is running. Readiness is UP only
+when the corpus has at least one document and the last completed ingest did not fail. The Compose
+health check waits on readiness. With `INGEST_ON_STARTUP=true`, a missing corpus directory, an empty
+corpus, or an embedding failure stops the API during startup: the container exits and the reason is
+in `docker compose logs api`. It does not start green with zero documents.
 
 ## Verify
 
@@ -63,8 +69,9 @@ Metrics: `groundtruth_ask_requests_total`, `groundtruth_ask_latency_seconds`,
 
 | Symptom | Cause | Fix |
 |---|---|---|
+| API exits at startup, corpus error | `CORPUS_DIR` missing, empty, unreadable, or the embedder failed | read `docker compose logs api`; fix the path or the embedder |
+| API is running but readiness is DOWN | the corpus has zero documents or the last ingest failed | check `curl -s localhost:8080/actuator/health/readiness` and the API log |
 | API restarts, Flyway error | database not ready or wrong credentials | check `docker compose ps`, `docker compose logs db` |
-| Ingest says corpus not found | `CORPUS_DIR` wrong in a non-Compose run | point it at the checkout's `corpus/` |
 | Report download 404 | run id belongs to another volume | re-run evaluation; reports are per database volume |
 | `reports/` not writable | host uid differs from 1000 | adjust ownership or run the API as your uid |
 | Port already in use | 3000/8080/5433/8090 occupied | change the host side of the port mapping |
@@ -74,7 +81,8 @@ Metrics: `groundtruth_ask_requests_total`, `groundtruth_ask_latency_seconds`,
 No paid service is required and no data leaves the stack by default. The database, embedding
 service, API and web server are all published on `127.0.0.1` only. nginx proxies `/api/` and nothing
 else: `/actuator/` on port 3000 returns 404, and Actuator health returns status without details.
-Prometheus metrics stay on the API port on loopback.
+Prometheus metrics stay on the API port on loopback. The readiness group shows a document count and a
+fixed reason, never a filesystem path or a raw exception.
 
 The API has no authentication in Phase 1. Do not change the bind address or expose port 8080 or
 3000 beyond loopback without adding authentication and TLS first. CORS allows only the origins in

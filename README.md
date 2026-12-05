@@ -19,8 +19,8 @@ Runs fully local and free by default. An OpenAI-compatible model is optional.
   numbers that do not appear in the cited evidence.
 - Evaluation: 20 gold questions produce faithfulness, retrieval recall, citation recall, and
   expected-term hit rate, exported as Markdown and JSON.
-- Operations: Flyway migrations, idempotent ingest, JSON logs, Micrometer metrics, health checks,
-  a non-root API container, and 24 JUnit tests.
+- Operations: Flyway migrations, idempotent ingest, JSON logs, Micrometer metrics, separate liveness
+  and corpus readiness checks, a non-root API container, and 24 JUnit tests.
 
 ## Architecture
 
@@ -67,8 +67,10 @@ All four Compose ports are bound to `127.0.0.1`, not to every host interface. Th
 `/api/` only; Actuator is not reachable through port 3000. CORS accepts only the origins listed in
 `CORS_ALLOWED_ORIGINS` (default `http://localhost:3000,http://localhost:5173`).
 
-The API ingests the seeded corpus on startup: 10 documents become 24 chunks. Run the acceptance
-checks and the demo:
+The API ingests the seeded corpus on startup: 10 documents become 24 chunks. The Compose health check
+waits for `/actuator/health/readiness`, which requires at least one document and no failed ingest. A
+missing or empty corpus stops the API at startup with the reason in `docker compose logs api`; it does
+not come up green with an empty corpus. Run the acceptance checks and the demo:
 
 ```bash
 bash scripts/smoke-test.sh     # health, idempotent ingest, cited answer, eval report
