@@ -59,6 +59,8 @@ jobs:
       - name: Install Playwright Chromium
         working-directory: frontend
         run: npx playwright install --with-deps chromium
+      - name: Make the reports mount writable by the API container
+        run: mkdir -p reports && chmod -R 777 reports
       - name: Start the stack
         run: docker compose -p groundtruth up -d --build
       - name: Wait for readiness
