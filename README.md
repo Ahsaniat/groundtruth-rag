@@ -256,6 +256,7 @@ sequence only.
 | Acceptance script | PASS | `reports/smoke-test.log` |
 | Evaluation | 20 questions, report generated | `reports/eval-<runId>.md`, `reports/demo-eval.json` |
 | Metrics endpoint | counters and timers present | `reports/metrics-sample.txt` |
+| CI | backend verify plus frontend build | `.github/workflows/ci.yml` |
 
 The 24 tests cover text handling, chunking and overlap, embeddings, RRF and reranking, sentence
 selection, and the five verifier outcomes.

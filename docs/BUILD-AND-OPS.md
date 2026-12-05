@@ -40,6 +40,16 @@ bash scripts/smoke-test.sh
 bash scripts/demo.sh
 ```
 
+The same checks run in CI (`.github/workflows/ci.yml`) on every push and pull request. Locally:
+
+```bash
+cd backend && ./mvnw -B -ntp verify    # unit, Testcontainers integration, MockMvc contract
+cd frontend && npm ci && npm run build # tsc --noEmit and the production bundle
+```
+
+The backend suite needs JDK 21 and Docker for the Testcontainers database. It uses no external
+service and no secret. The wrapper downloads Maven 3.9.11; the CI job installs Temurin 21.
+
 `smoke-test.sh` exits non-zero on the first failed assertion: health, metrics, 10 documents, 24
 chunks, idempotent second ingest, a cited HNSW answer with faithfulness 1.0, and a 20-question report.
 
