@@ -1,0 +1,20 @@
+# WP2b served check, 2026-12-05T02:21:24Z
+
+## GET /
+    <title>GroundTruth: Field Notes</title>
+    <script type="module" crossorigin src="/assets/index-C5YLLx2_.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DcnwFMKT.css">
+
+## GET /api/meta
+{"documentCount":10,"embeddingMode":"http","embeddingDimension":384,"chunkCount":24,"embeddingModel":"local-hash-384","service":"groundtruth","answerMode":"extractive","llmConfigured":false,"topK":6}
+HTTP 200
+
+## GET /actuator/prometheus on :3000
+HTTP 404
+
+## containers
+NAME                      IMAGE                    COMMAND                  SERVICE     CREATED          STATUS                    PORTS
+groundtruth-api-1         groundtruth-api          "java -XX:MaxRAMPerc…"   api         31 minutes ago   Up 31 minutes (healthy)   127.0.0.1:8080->8080/tcp
+groundtruth-db-1          pgvector/pgvector:pg16   "docker-entrypoint.s…"   db          31 minutes ago   Up 31 minutes (healthy)   127.0.0.1:5433->5432/tcp
+groundtruth-embedding-1   groundtruth-embedding    "python embedding_se…"   embedding   31 minutes ago   Up 31 minutes (healthy)   127.0.0.1:8090->8080/tcp
+groundtruth-web-1         groundtruth-web          "/docker-entrypoint.…"   web         2 minutes ago    Up 2 minutes (healthy)    127.0.0.1:3000->80/tcp
