@@ -7,7 +7,7 @@ reports retrieval recall and faithfulness on every run.
 Spring Boot 4.2 (Java 21), PostgreSQL 16 with pgvector, React and TypeScript, Docker Compose.
 Runs fully local and free by default. An OpenAI-compatible model is optional.
 
-![GroundTruth dashboard](docs/screenshots/01-dashboard.png)
+![GroundTruth dashboard](docs/screenshots/01-ask.png)
 
 ## What it does
 
@@ -20,7 +20,7 @@ Runs fully local and free by default. An OpenAI-compatible model is optional.
 - Evaluation: 20 gold questions produce faithfulness, retrieval recall, citation recall, and
   expected-term hit rate, exported as Markdown and JSON.
 - Operations: Flyway migrations, idempotent ingest, JSON logs, Micrometer metrics, separate liveness
-  and corpus readiness checks, a non-root API container, and 24 JUnit tests.
+  and corpus readiness checks, a non-root API container, and 56 backend tests.
 
 ## Architecture
 
@@ -96,11 +96,14 @@ PASS
 
 ## Screenshots
 
-| Answer with citations | Evaluation report |
+| The corpus register | Evaluation, every run |
 |---|---|
-| ![Answer](docs/screenshots/02-answer-with-citations.png) | ![Evaluation](docs/screenshots/03-evaluation.png) |
+| ![Corpus](docs/screenshots/02-corpus.png) | ![Evaluation](docs/screenshots/03-evaluation.png) |
 
-These are captures of the running Compose stack, not mock-ups.
+These are captures of the running Compose stack, not mock-ups. The layout holds at 360, 768 and 1440
+pixels:
+
+![Ask view at 360 pixels](docs/screenshots/04-ask-360.png)
 
 ## Latest evaluation
 
@@ -250,21 +253,21 @@ sequence only.
 
 | Check | Result | Evidence |
 |---|---|---|
-| Backend unit tests | 24 passed | `reports/backend-tests.log` |
+| Backend tests | 56 passed | `reports/qa-report-002.md` |
 | Frontend production build | passed, 238.7 kB JS and 10.4 kB CSS | `reports/frontend-build.log` |
 | Compose stack | db, embedding, api, web healthy | `docker compose ps` |
 | Acceptance script | PASS | `reports/smoke-test.log` |
 | Evaluation | 20 questions, report generated | `reports/eval-<runId>.md`, `reports/demo-eval.json` |
 | Metrics endpoint | counters and timers present | `reports/metrics-sample.txt` |
-| CI | backend verify plus frontend build | `.github/workflows/ci.yml` |
+| CI | backend verify, frontend build and browser smoke on three viewports | `.github/workflows/ci.yml` |
 
-The 24 tests cover text handling, chunking and overlap, embeddings, RRF and reranking, sentence
-selection, and the five verifier outcomes.
+The 56 tests cover text handling, chunking and overlap, embeddings, retrieval and reranking, sentence
+selection, the five verifier outcomes, the API contract and the data path.
 
 ## Repository layout
 
 ```text
-backend/            Spring Boot API, Flyway migration, 24 tests
+backend/            Spring Boot API, Flyway migration, 56 tests
 frontend/           React + TypeScript dashboard (Vite, nginx)
 embedding-service/  dependency-free OpenAI-compatible embedding service
 corpus/             10 original CC0 technical documents and 20 gold questions
@@ -295,4 +298,4 @@ it.
 ## Not in Phase 1
 
 Authentication and multi-tenancy, a document upload UI, OCR and PDF ingestion, reranker training,
-Kubernetes, a CI pipeline, and public deployment.
+Kubernetes, and public deployment.
