@@ -1,6 +1,6 @@
 package dev.softwarefarm.groundtruth.eval;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import dev.softwarefarm.groundtruth.answer.AnswerService;
 import dev.softwarefarm.groundtruth.config.AppProperties;
 import dev.softwarefarm.groundtruth.db.EvalRunRepository;

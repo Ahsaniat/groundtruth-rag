@@ -1,0 +1,14 @@
+Boot version:
+{"@timestamp":"2026-12-05T07:15:55.33718638+06:00","@version":"1","message":"Starting GroundTruthApplication v0.1.0 using Java 21.0.13.1 with PID 1034477 (/home/ahsan/artemis/projects/groundtruth/backend/target/groundtruth-0.1.0.jar started by ahsan in /home/ahsan/artemis/projects/groundtruth/backend)","logger_name":"dev.softwarefarm.groundtruth.GroundTruthApplication","thread_name":"main","level":"INFO","level_value":20000,"tags":["COMMONS-LOGGING"],"service":"groundtruth"}
+Flyway:
+{"@timestamp":"2026-12-05T07:15:57.408418618+06:00","@version":"1","message":"Current version of schema \"public\": 1","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:15:57.423386754+06:00","@version":"1","message":"Migrating schema \"public\" to version \"2 - runtime role\"","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+{"@timestamp":"2026-12-05T07:15:57.477326658+06:00","@version":"1","message":"Successfully applied 1 migration to schema \"public\", now at version v2 (execution time 00:00.036s)","logger_name":"org.flywaydb.core.internal.command.DbMigrate","thread_name":"main","level":"INFO","level_value":20000,"service":"groundtruth"}
+readiness:
+{"components":{"corpus":{"details":{"documents":10},"status":"UP"},"readinessState":{"status":"UP"}},"status":"UP"}
+HTTP 200
+meta:
+{"topK":6,"documentCount":10,"embeddingMode":"http","embeddingDimension":384,"chunkCount":24,"embeddingModel":"local-hash-384","service":"groundtruth","answerMode":"extractive","llmConfigured":false}
+HTTP 200
+ask:
+{"question":"Which index does pgvector use for approximate nearest neighbour search?","answer":"pgvector is a PostgreSQL extension that adds a vector column type, distance operators and approximate nearest neighbour indexes. The HNSW index builds a multi-layer graph for approximate nearest neighbour search and gives good recall with low latency; its main build parameters are m, the number of neighbours per node, and ef_construction, the size of the candidate list during construction.","citations

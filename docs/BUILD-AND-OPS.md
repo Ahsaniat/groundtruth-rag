@@ -9,7 +9,7 @@ host has a public interface.
 |---|---|---|---|
 | `db` | `pgvector/pgvector:pg16` | `127.0.0.1:5433` → 5432 | PostgreSQL 16 with pgvector |
 | `embedding` | built from `embedding-service/` | `127.0.0.1:8090` → 8080 | OpenAI-compatible hashing embedder |
-| `api` | built from `backend/Dockerfile` | `127.0.0.1:8080` → 8080 | Spring Boot API on Java 21 |
+| `api` | built from `backend/Dockerfile` | `127.0.0.1:8080` → 8080 | Spring Boot 4.2 API on Java 21 |
 | `web` | built from `frontend/Dockerfile` | `127.0.0.1:3000` → 80 | nginx + React build |
 
 Named volume `groundtruth_pgdata` holds the database. `./reports` is bind-mounted into the API so
@@ -88,6 +88,10 @@ The API has no authentication in Phase 1. Do not change the bind address or expo
 3000 beyond loopback without adding authentication and TLS first. CORS allows only the origins in
 `CORS_ALLOWED_ORIGINS` (default `http://localhost:3000,http://localhost:5173`); it is not a
 substitute for authentication.
+
+The runtime connects as `groundtruth_app`, which has DML on the four application tables and the
+ingest sequence only. Flyway connects as the database owner (`FLYWAY_USER`) for migrations and
+extension creation. The runtime role cannot create, alter or drop a table.
 
 If an LLM endpoint is configured, questions and retrieved chunks are sent to that provider.
 

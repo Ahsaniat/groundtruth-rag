@@ -1,6 +1,6 @@
 package dev.softwarefarm.groundtruth.ingest;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import dev.softwarefarm.groundtruth.config.AppProperties;
 import dev.softwarefarm.groundtruth.db.ChunkRepository;
 import dev.softwarefarm.groundtruth.db.DocumentRepository;

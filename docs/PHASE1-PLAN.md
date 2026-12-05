@@ -13,7 +13,7 @@ the chunk it cites, and the system reports faithfulness and retrieval recall on 
 ```text
 React + TypeScript dashboard
         |  /api (nginx proxy)
-Spring Boot 3 / Java 21 API
+Spring Boot 4.2 / Java 21 API
    |-- Ingest: chunk -> embed -> upsert (idempotent by content hash)
    |-- Retrieval: Postgres full-text (lexical) + pgvector (dense) -> RRF -> rerank
    |-- Answer: extractive baseline (default) or OpenAI-compatible LLM (env)
@@ -33,7 +33,7 @@ PostgreSQL 16 + pgvector          Local OpenAI-compatible embedding service
 | 4 | Citation verifier | unit tests: supported sentence passes, hallucinated sentence is flagged |
 | 5 | Evaluation: 20 gold questions | `/api/eval/run` writes Markdown and JSON with measured numbers |
 | 6 | Dashboard | ingest status, ask, citations + flags, eval report |
-| 7 | Tests, logs, metrics, README | `mvn test`, `npm run build`, `/actuator/prometheus`, real outputs in `reports/` |
+| 7 | Tests, logs, metrics, README | `./mvnw test`, `npm run build`, `/actuator/prometheus`, real outputs in `reports/` |
 
 ## Non-goals (Phase 1)
 

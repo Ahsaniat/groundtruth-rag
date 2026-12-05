@@ -36,8 +36,10 @@ services:
       dockerfile: backend/Dockerfile
     environment:
       DATABASE_URL: jdbc:postgresql://db:5432/groundtruth
-      DATABASE_USER: groundtruth
-      DATABASE_PASSWORD: groundtruth
+      DATABASE_USER: groundtruth_app
+      DATABASE_PASSWORD: groundtruth_app
+      FLYWAY_USER: groundtruth
+      FLYWAY_PASSWORD: groundtruth
       EMBEDDING_MODE: http
       EMBEDDING_BASE_URL: http://embedding:8080/v1
       EMBEDDING_MODEL: local-hash-384

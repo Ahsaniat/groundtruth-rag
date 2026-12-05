@@ -7,13 +7,18 @@ spring:
     name: groundtruth
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5433/groundtruth}
-    username: ${DATABASE_USER:groundtruth}
-    password: ${DATABASE_PASSWORD:groundtruth}
+    username: ${DATABASE_USER:groundtruth_app}
+    password: ${DATABASE_PASSWORD:groundtruth_app}
     hikari:
       maximum-pool-size: 10
   flyway:
+    user: ${FLYWAY_USER:groundtruth}
+    password: ${FLYWAY_PASSWORD:groundtruth}
+    # Flyway owns DDL. The datasource above is the DML-only runtime role.
     placeholders:
       embeddingDim: ${EMBEDDING_DIM:384}
+      appUser: ${DATABASE_USER:groundtruth_app}
+      appPassword: ${DATABASE_PASSWORD:groundtruth_app}
   jackson:
     default-property-inclusion: non_null
 

@@ -4,7 +4,7 @@ A citation-grounded RAG evaluation service. GroundTruth does not stop at retriev
 asking a model. Every answer sentence is checked against the chunk it cites, and a fixed gold set
 reports retrieval recall and faithfulness on every run.
 
-Spring Boot 3 (Java 21), PostgreSQL 16 with pgvector, React and TypeScript, Docker Compose.
+Spring Boot 4.2 (Java 21), PostgreSQL 16 with pgvector, React and TypeScript, Docker Compose.
 Runs fully local and free by default. An OpenAI-compatible model is optional.
 
 ![GroundTruth dashboard](docs/screenshots/01-dashboard.png)
@@ -31,7 +31,7 @@ Runs fully local and free by default. An OpenAI-compatible model is optional.
                         └──────────────┬───────────────┘
                                        │ /api (nginx proxy)
                         ┌──────────────▼───────────────┐
-                        │  Spring Boot 3 / Java 21     │
+                        │  Spring Boot 4.2 / Java 21   │
                         │                              │
    10 Markdown docs ───▶│  ingest: chunk → embed →     │
                         │          upsert (hash)       │
@@ -212,6 +212,8 @@ All settings are environment variables. The defaults work with Compose.
 | `RETRIEVAL_RRF_K` | `60` | RRF constant |
 | `INGEST_ON_STARTUP` | `true` in Compose | seed the corpus automatically |
 | `CORS_ALLOWED_ORIGINS` | `http://localhost:3000,http://localhost:5173` | comma-separated browser origins allowed to call `/api/**` |
+| `DATABASE_USER` / `DATABASE_PASSWORD` | `groundtruth_app` / `groundtruth_app` | DML-only runtime role |
+| `FLYWAY_USER` / `FLYWAY_PASSWORD` | `groundtruth` / `groundtruth` | owner role for migrations only |
 
 The bundled embedding service is a deterministic lexical embedder over hashed unigrams and
 bigrams, not a neural model. It exists so the demo runs offline with no downloads. To use a real
@@ -224,8 +226,8 @@ Backend:
 
 ```bash
 cd backend
-mvn test
-mvn spring-boot:run
+./mvnw test
+./mvnw spring-boot:run
 ```
 
 Frontend:
@@ -238,7 +240,11 @@ npm run dev        # proxies /api to localhost:8080
 
 For local runs, start PostgreSQL and the embedding service with Compose, or use
 `EMBEDDING_MODE=hash` and any PostgreSQL 16 with pgvector. The default datasource is
-`jdbc:postgresql://localhost:5433/groundtruth` with user and password `groundtruth`.
+`jdbc:postgresql://localhost:5433/groundtruth` with the DML-only runtime role
+`groundtruth_app` / `groundtruth_app`. Flyway connects as the owner
+`groundtruth` / `groundtruth` (`FLYWAY_USER`, `FLYWAY_PASSWORD`) and owns all DDL. The runtime role
+cannot create, alter or drop tables; it has DML on the four application tables and the ingest
+sequence only.
 
 ## Tests and evidence
 

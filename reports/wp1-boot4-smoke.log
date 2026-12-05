@@ -1,0 +1,12 @@
+# Boot 4.2 runtime smoke, 2026-12-05T01:18:08Z
+# app role groundtruth_app, Flyway role groundtruth
+
+## POST /api/ingest (idempotent seed corpus)
+{"documentsScanned":10,"inserted":0,"updated":0,"skipped":10,"chunksWritten":0,"durationMs":223,"embeddingModel":"local-hash-384"}
+HTTP 200
+
+## GET /api/ingest/status (after a recorded run)
+{"documentCount":10,"chunkCount":24,"documents":[{"slug":"chunking-strategies","title":"Chunking Strategies for Retrieval","sourcePath":"chunking-strategies.md","contentHash":"513e119c4b3dc0b29b655df60f357056817badf4afe6a8a864f920a8d9273ee9","updatedAt":"2026-12-04T18:08:58.737567Z","chunkCount":3},{"slug":"citation-grounding","title":"Citation Grounding and Verification","sourcePath":"citation-grounding.md","contentHash":"968444811bda5029fd991ff254bd86a7da3df5b14a0b8a43762c7c42d4ce4f41","updatedAt":"2026-12-04T18:08:59.009099Z","chunkCount":3},{"slug":"docker-compose-local-stack","title":"Docker Compose for a Local RAG Stack","sourcePath":"docker-compose-local-stack.md","contentHash":"6596dfe4f2949087e4150bf1bd89b3151d006238aacc27b217aebd16a8bfb29a","updatedAt":"2026-12-04T18:08:59.150109Z","chunkCount":3},{"slug":"hybrid-search-rrf","title":"Hybrid Search and Reciprocal Rank Fusion","s
+
+## POST /api/eval/run topK 6
+{"runId":"3e4bd232-3e5c-45b5-9a19-e05cc48f62a3","generatedAt":"2026-12-05T01:18:09.420193401Z","metrics":{"questions":20,"topK":6,"retrievalRecall":1.0,"citationRecall":0.95,"faithfulness":1.0,"termHitRate":0.9,"meanLatencyMs":15.9},"questions":[{"id":"q01","question":"What two components does retrieval-augmented generation combine?","retrievalHit":true,"citationHit":true,"termHit":true,"faithfulness":1.0,"retrievedDocs":["retrieval-augmented-generation","hybrid-search-rrf","rag-evaluation-metrics","chunking-strategies"],"citedDocs":["retrieval-augmented-generation"],"latencyMs":80},{"id":"q02","question":"How does RAG differ from fine-tuning?","retrievalHit":true,"citationHit":true,"termHit":true,"faithfulness":1.0,"retrievedDocs":["retrieval-augmented-generation","rag-evaluation-metrics","docker-compose-local-stack","chunking-strategies","postgres-full-text-search"],"citedDocs":["retri

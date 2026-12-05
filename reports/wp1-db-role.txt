@@ -1,0 +1,22 @@
+# Runtime role checks, 2026-12-05T01:16:09Z
+# psql as groundtruth_app against database groundtruth
+
+## identity and database owner
+groundtruth_app|groundtruth
+
+## table owners
+chunks|groundtruth
+documents|groundtruth
+eval_runs|groundtruth
+flyway_schema_history|groundtruth
+ingest_runs|groundtruth
+
+## DML insert and rollback on ingest_runs
+BEGIN
+INSERT 0 1
+ROLLBACK
+
+## DDL must fail
+ERROR:  permission denied for schema public
+LINE 1: CREATE TABLE should_not_exist (id int);
+                     ^
