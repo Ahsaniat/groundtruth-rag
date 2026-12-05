@@ -1,0 +1,13 @@
+
+> groundtruth-dashboard@0.1.0 build
+> tsc --noEmit && vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 34 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.59 kB │ gzip:  0.36 kB
+dist/assets/index-v836RD_C.css   20.22 kB │ gzip:  4.49 kB
+dist/assets/index-BKfOCOwX.js   250.09 kB │ gzip: 76.58 kB
+✓ built in 3.26s
