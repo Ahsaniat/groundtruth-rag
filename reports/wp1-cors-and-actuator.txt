@@ -1,0 +1,39 @@
+# CORS and actuator checks, 2026-12-05T01:19:55Z
+
+## preflight from https://evil.example (must be rejected)
+HTTP/1.1 403 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Transfer-Encoding: chunked
+Date: Sat, 05 Dec 2026 01:19:55 GMT
+
+Invalid CORS request
+## preflight from http://localhost:3000 (must be allowed)
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+Access-Control-Allow-Origin: http://localhost:3000
+Access-Control-Allow-Methods: GET,POST,OPTIONS
+Access-Control-Max-Age: 3600
+Allow: GET, HEAD, PATCH, POST, PUT, DELETE, OPTIONS
+Content-Length: 0
+Date: Sat, 05 Dec 2026 01:19:55 GMT
+
+
+## /actuator/health on the API port (status only, no details)
+{"groups":["liveness","readiness"],"status":"UP"}
+HTTP 200
+
+## readiness group (safe details)
+{"components":{"corpus":{"details":{"documents":10},"status":"UP"},"readinessState":{"status":"UP"}},"status":"UP"}
+HTTP 200
+
+## GET /actuator/prometheus through the web port (nginx config, port 3001 locally)
+HTTP 404
+## GET /api/meta through the web port: proxy is still declared for /api/
+    location /api/ {
+        proxy_pass http://api:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
