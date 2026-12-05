@@ -7,7 +7,7 @@ reports retrieval recall and faithfulness on every run.
 Spring Boot 4.2 (Java 21), PostgreSQL 16 with pgvector, React and TypeScript, Docker Compose.
 Runs fully local and free by default. An OpenAI-compatible model is optional.
 
-![GroundTruth dashboard](docs/screenshots/01-dashboard.png)
+![GroundTruth dashboard](docs/screenshots/01-ask.png)
 
 ## What it does
 
@@ -96,11 +96,14 @@ PASS
 
 ## Screenshots
 
-| Answer with citations | Evaluation report |
+| The corpus register | Evaluation, every run |
 |---|---|
-| ![Answer](docs/screenshots/02-answer-with-citations.png) | ![Evaluation](docs/screenshots/03-evaluation.png) |
+| ![Corpus](docs/screenshots/02-corpus.png) | ![Evaluation](docs/screenshots/03-evaluation.png) |
 
-These are captures of the running Compose stack, not mock-ups.
+These are captures of the running Compose stack, not mock-ups. The layout holds at 360, 768 and 1440
+pixels:
+
+![Ask view at 360 pixels](docs/screenshots/04-ask-360.png)
 
 ## Latest evaluation
 
