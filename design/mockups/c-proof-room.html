@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundTruth: Proof Room</title>
+<style>
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-500.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-600.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/plex-mono-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url("fonts/plex-mono-500.woff2") format("woff2");font-weight:500;font-display:swap}
+
+:root{
+  --ground:#171a18;
+  --panel:#1f2320;
+  --panel2:#252a26;
+  --ink:#ece9df;
+  --muted:#9da096;
+  --faint:#8a8f85;
+  --line:#343a35;
+  --line2:#4b524b;
+  --accent:#d8a24a;
+  --accent-ink:#1a1409;
+  --pass:#8fb98a;
+  --fail:#e08e7e;
+  --warn:#d8a24a;
+  --sans:"Space Grotesk",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --max:1440px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-decoration:none}
+a:hover{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--accent);color:var(--accent-ink);padding:8px 12px;z-index:30}
+.skip:focus{left:8px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:10;background:var(--ground);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:var(--max);margin:0 auto;display:flex;align-items:center;gap:26px;padding:12px 24px;min-height:54px}
+.brand{display:flex;align-items:center;gap:10px;flex:none}
+.glyph{position:relative;width:26px;height:26px;border:1px solid var(--accent);display:grid;place-items:center}
+.glyph::before{content:"";position:absolute;inset:4px;border:1px solid var(--line2)}
+.glyph::after{content:"";width:4px;height:4px;background:var(--accent)}
+.brand b{font-size:15px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.brand span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.tabs{display:flex;align-items:center;gap:2px;margin-left:6px}
+.tabs a{display:flex;align-items:center;gap:7px;padding:7px 11px;border:1px solid transparent;font-size:12.5px;color:var(--muted);letter-spacing:-.005em}
+.tabs a span{font-family:var(--mono);font-size:8.5px;color:var(--faint)}
+.tabs a:hover{color:var(--ink);border-color:var(--line)}
+.tabs a.current{color:var(--ink);border-color:var(--line2);background:var(--panel)}
+.tabs a.current span{color:var(--accent)}
+.telemetry{margin-left:auto;display:flex;align-items:center;gap:9px;font-family:var(--mono);font-size:9px;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.telemetry i{width:5px;height:5px;background:var(--pass)}
+.telemetry .sep{color:var(--line2)}
+.statusline{max-width:var(--max);margin:0 auto;padding:5px 24px 6px;display:flex;justify-content:space-between;gap:16px;font-family:var(--mono);font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);border-bottom:1px solid var(--line)}
+.statusline b{color:var(--muted);font-weight:400}
+
+main{max-width:var(--max);margin:0 auto;padding:18px 24px 26px}
+.screen{display:none;animation:rise .34s ease-out both}
+body[data-screen="ask"] .s-ask,body[data-screen="ingest"] .s-ingest,body[data-screen="eval"] .s-eval{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.screen-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:4px 0 14px}
+.kicker{display:flex;gap:9px;margin:0 0 7px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kicker b{color:var(--accent);font-weight:500}
+h1{margin:0;font-size:clamp(26px,3vw,36px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.sub{margin:6px 0 0;color:var(--muted);font-size:13.5px;max-width:62ch}
+.headright{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--muted);white-space:nowrap;padding-bottom:2px}
+.headright b{color:var(--ink);font-weight:500}
+.headright .dot{width:5px;height:5px;background:var(--pass)}
+
+/* grid + panels */
+.bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:9px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:14px 16px 16px;min-width:0;position:relative}
+.span7{grid-column:span 7}
+.span5{grid-column:span 5}
+.span4{grid-column:span 4}
+.span3{grid-column:span 3}
+.span12{grid-column:span 12}
+.p-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:9px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.p-head h2{margin:0;font-family:var(--mono);font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+.p-head .idx{font-family:var(--mono);font-size:8.5px;color:var(--faint)}
+.p-head .idx b{color:var(--accent);font-weight:400}
+
+/* controls */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:34px;padding:0 14px;background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent);border-radius:2px;font-size:12px;font-weight:500;cursor:pointer;transition:transform .1s ease,background .1s ease}
+.btn:hover{background:#e5b565}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:13px;height:13px}
+.btn-quiet{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn-quiet:hover{background:var(--panel2);color:var(--ink)}
+.select{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.select select{appearance:none;min-height:28px;padding:0 22px 0 8px;border:1px solid var(--line2);border-radius:2px;background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M1 1l3.5 3L8 1' stroke='%239da096' fill='none'/%3E%3C/svg%3E") no-repeat right 7px center;color:var(--ink);font-size:10px;cursor:pointer}
+
+/* query */
+.query textarea{width:100%;border:0;background:transparent;padding:2px 0 9px;border-bottom:1px solid var(--line2);font-family:var(--sans);font-size:clamp(18px,1.8vw,23px);font-weight:400;line-height:1.3;letter-spacing:-.025em;resize:none;field-sizing:content;min-height:1.4em;max-height:5em;overflow:auto}
+.query textarea:focus{outline:0;border-bottom-color:var(--accent)}
+.query-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:11px}
+.query-note{font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:var(--faint)}
+.suggest{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:11px;border-top:1px solid var(--line)}
+.suggest span{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+.suggest button{border:0;background:transparent;padding:0;font-size:10.5px;color:var(--muted);border-bottom:1px solid var(--line2);cursor:pointer;text-align:left}
+.suggest button:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+/* verifier */
+.verifier{display:grid;gap:12px}
+.scoreline{display:flex;align-items:flex-end;gap:12px}
+.score-big{font-size:44px;font-weight:500;line-height:.86;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.score-big em{font-style:normal;font-size:.28em;letter-spacing:0;color:var(--muted);margin-left:3px}
+.score-cap{font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.5;padding-bottom:3px}
+.support{display:flex;gap:4px}
+.support i{height:7px;flex:1;background:var(--pass)}
+.support i.off{background:var(--line2)}
+.verify-rows{display:grid;gap:0;border-top:1px solid var(--line)}
+.vrow{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:11.5px;color:var(--muted)}
+.vrow:last-child{border-bottom:0}
+.vrow b{font-family:var(--mono);font-size:10px;color:var(--ink);font-weight:400}
+.vrow b.pass{color:var(--pass)}
+.vrow b.warn{color:var(--warn)}
+
+/* answer */
+.answer{display:grid;gap:0}
+.sent{display:grid;grid-template-columns:30px 1fr;gap:11px;padding:12px 0;border-bottom:1px solid var(--line);position:relative}
+.sent:last-child{border-bottom:0;padding-bottom:2px}
+.sent .n{font-family:var(--mono);font-size:9px;color:var(--accent);padding-top:4px}
+.sent p{margin:0;font-size:clamp(16px,1.4vw,18.5px);line-height:1.55;letter-spacing:-.012em}
+.sent .meta{margin-top:7px;font-family:var(--mono);font-size:8.5px;letter-spacing:.03em;color:var(--pass)}
+.sent .meta span{color:var(--faint)}
+.cite{display:inline-grid;place-items:center;min-width:19px;height:18px;padding:0 4px;margin-left:4px;background:var(--accent);color:var(--accent-ink);font-family:var(--mono);font-size:9px;line-height:1;vertical-align:2px;border:0;border-radius:1px}
+.cite:hover{background:#e5b565;color:var(--accent-ink)}
+.sent.active{background:rgba(216,162,74,.07);box-shadow:inset 2px 0 0 var(--accent);margin-left:-16px;padding-left:14px;margin-right:-16px;padding-right:16px}
+.sent.active .n{color:var(--accent)}
+.answer-note{margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8.5px;line-height:1.6;color:var(--faint)}
+
+/* evidence */
+.evidence{display:grid;gap:0}
+.ev{padding:10px 0 12px;border-bottom:1px solid var(--line);position:relative}
+.ev:last-child{border-bottom:0;padding-bottom:2px}
+.ev.active{background:rgba(216,162,74,.08);box-shadow:inset 2px 0 0 var(--accent);margin-left:-16px;padding-left:14px;margin-right:-16px;padding-right:16px}
+.ev-top{display:flex;align-items:baseline;gap:8px}
+.ev-n{font-family:var(--mono);font-size:9px;color:var(--accent)}
+.ev h3{margin:0;font-size:13px;font-weight:500;line-height:1.3;letter-spacing:-.01em}
+.ev-score{margin-left:auto;font-family:var(--mono);font-size:8.5px;color:var(--faint)}
+.ev p{margin:7px 0 6px;font-size:11.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.ev code{font-family:var(--mono);font-size:8.5px;color:var(--faint)}
+
+/* trace */
+.trace{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:11.5px;table-layout:fixed}
+th:nth-child(1){width:30px}
+th:nth-child(3),th:nth-child(4){width:66px}
+th:nth-child(5),th:nth-child(6){width:118px}
+th:nth-child(7){width:76px}
+th{text-align:left;padding:7px 8px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;font-weight:400;color:var(--faint);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:middle;color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td:first-child,th:first-child{padding-left:0}
+td.q{color:var(--ink)}
+tr:hover td{background:var(--panel2)}
+.num{font-family:var(--mono);font-size:9.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.barcell{display:flex;align-items:center;gap:7px;min-width:78px}
+.bar{display:block;height:3px;background:var(--line2);width:44px;position:relative;flex:none}
+.bar i{display:block;height:3px;background:var(--muted)}
+.bar.hot i{background:var(--accent)}
+.tag{display:inline-block;padding:1px 5px;border:1px solid var(--line2);font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:var(--muted);border-radius:1px}
+.tag.hot{border-color:var(--accent);color:var(--accent)}
+
+/* ingest */
+.manifest{overflow-x:auto}
+.doc-row{display:grid;grid-template-columns:26px minmax(0,1fr) 54px 70px;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.doc-row:last-child{border-bottom:0}
+.doc-row .n{font-family:var(--mono);font-size:8.5px;color:var(--faint)}
+.doc-row .t{color:var(--ink)}
+.doc-row .c{font-family:var(--mono);font-size:9px;color:var(--muted);text-align:right;white-space:nowrap}
+.doc-row .h{font-family:var(--mono);font-size:8.5px;color:var(--faint);text-align:right}
+.doc-row:hover{background:var(--panel2)}
+.runstats{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.rs{padding:11px 0;border-bottom:1px solid var(--line)}
+.rs:nth-child(odd){padding-right:10px}
+.rs b{display:block;font-size:22px;font-weight:500;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.rs span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:5px}
+.rs small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px}
+.chart{display:flex;align-items:flex-end;gap:7px;height:84px;padding-top:10px}
+.cbar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;height:100%;justify-content:flex-end}
+.cbar i{width:100%;background:var(--line2);min-height:8px}
+.cbar.hot i{background:var(--accent)}
+.cbar span{font-family:var(--mono);font-size:7.5px;color:var(--faint)}
+.chart-foot{display:flex;justify-content:space-between;gap:12px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:var(--faint)}
+
+/* eval */
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-bottom:9px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:3px;padding:12px 13px}
+.metric b{display:block;font-size:clamp(24px,2.5vw,34px);font-weight:500;letter-spacing:-.05em;line-height:.95;font-variant-numeric:tabular-nums}
+.metric b em{font-style:normal;font-size:.38em;color:var(--muted);letter-spacing:-.01em;margin-left:2px}
+.metric span{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px}
+.metric small{display:block;font-size:9.5px;color:var(--faint);margin-top:2px}
+.metric.hot b{color:var(--accent)}
+.matrix{display:grid;gap:0}
+.mrow{display:grid;grid-template-columns:24px minmax(0,1fr) 34px 34px 34px 44px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line)}
+.mrow:last-child{border-bottom:0}
+.mrow .n{font-family:var(--mono);font-size:8px;color:var(--faint)}
+.mrow .q{font-size:11px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow .q:hover{white-space:normal}
+.mrow .cell{width:13px;height:13px;border:1px solid var(--line2)}
+.mrow .cell.p{background:#33402f;border-color:#5b7354}
+.mrow .cell.f{background:#4a2b24;border-color:#8a5144}
+.mrow.miss{box-shadow:inset 2px 0 0 var(--accent);padding-left:6px}
+.mlegend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;font-family:var(--mono);font-size:8px;letter-spacing:.03em;color:var(--faint)}
+.mlegend span{display:flex;align-items:center;gap:5px}
+.mlegend i{width:9px;height:9px;border:1px solid var(--line2);display:inline-block}
+.mlegend i.p{background:#33402f;border-color:#5b7354}
+.mlegend i.f{background:#4a2b24;border-color:#8a5144}
+.miss-item{padding:8px 0;border-bottom:1px solid var(--line);font-size:11.5px;line-height:1.5;color:var(--muted)}
+.miss-item:last-child{border-bottom:0}
+.miss-item b{display:block;font-family:var(--mono);font-size:9px;color:var(--accent);font-weight:400;margin-bottom:2px}
+.side-copy{font-size:11.5px;line-height:1.55;color:var(--muted)}
+.side-copy p{margin:0 0 10px}
+.runhist{margin-top:10px;border-top:1px solid var(--line)}
+.rh{display:grid;grid-template-columns:24px 1fr 1fr auto;gap:8px;padding:5px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:8px;color:var(--muted)}
+.rh:last-child{border-bottom:0}
+.rh span:first-child{color:var(--accent)}
+.rh span:last-child{text-align:right;color:var(--ink)}
+.checks{display:grid;gap:0;margin:12px 0 12px;border-top:1px solid var(--line)}
+.chk{display:grid;grid-template-columns:42px 1fr 40px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:8px;color:var(--muted)}
+.chk i{display:block;height:3px;background:var(--line2)}
+.chk i b{display:block;height:3px;background:var(--pass)}
+.chk em{font-style:normal;text-align:right;color:var(--ink)}
+.runfacts{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:11px;color:var(--muted)}
+.runfacts dt{color:var(--faint)}
+.runfacts dd{margin:0;font-family:var(--mono);font-size:9px;color:var(--ink);text-align:right}
+.download{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-size:11px;color:var(--ink);border-bottom:1px solid var(--line2);padding-bottom:2px}
+.download:hover{color:var(--accent);border-bottom-color:var(--accent)}
+
+.footer{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:16px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:8px;letter-spacing:.04em;color:var(--faint)}
+.footer span:last-child{max-width:54ch;text-align:right}
+
+/* responsive */
+@media (max-width:1120px){
+  .span7,.span5{grid-column:span 12}
+  .metrics{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .topbar-in{flex-wrap:wrap;gap:10px;padding:10px 16px}
+  .tabs{order:3;width:100%;overflow-x:auto;border-top:1px solid var(--line);padding-top:7px;margin-left:0}
+  .tabs a{padding:6px 9px;white-space:nowrap}
+  .telemetry{margin-left:auto}
+  .statusline{padding:5px 16px 6px;font-size:8px}
+  main{padding:14px 16px 22px}
+  .screen-head{flex-direction:column;align-items:flex-start;gap:8px;padding-bottom:12px}
+  .headright{padding:0}
+  .span4,.span3{grid-column:span 12}
+  .metrics{grid-template-columns:1fr 1fr}
+  .metric:last-child{grid-column:span 2}
+  .mrow{grid-template-columns:22px minmax(0,1fr) 26px 26px 26px 34px;gap:6px}
+  .mrow .q{font-size:10.5px}
+}
+@media (max-width:600px){
+  .telemetry{font-size:8px;gap:6px}
+  .telemetry .sep,.telemetry .hide{display:none}
+  .brand b{font-size:14px}
+  .statusline span:last-child{display:none}
+  h1{font-size:27px}
+  .bento{gap:8px}
+  .panel{padding:12px 13px 13px}
+  .sent.active,.ev.active{margin-left:-13px;padding-left:11px;margin-right:-13px;padding-right:13px}
+  .query-controls{flex-wrap:wrap}
+  .query-controls .btn{width:100%;min-height:44px}
+  .score-big{font-size:38px}
+  .metrics{grid-template-columns:1fr 1fr;gap:8px}
+  .metric b{font-size:27px}
+  .doc-row{grid-template-columns:20px minmax(0,1fr) 54px;gap:7px}
+  .doc-row .h{display:none}
+  .chart{gap:5px;height:72px}
+  .matrix{overflow-x:auto}
+  .mrow{min-width:0}
+  .mrow .q{white-space:normal;overflow:visible;text-overflow:clip;font-size:10px;line-height:1.35}
+  .trace table{table-layout:fixed}
+  .trace th:nth-child(3),.trace td:nth-child(3),.trace th:nth-child(4),.trace td:nth-child(4),.trace th:nth-child(5),.trace td:nth-child(5){display:none}
+  .trace th:nth-child(1){width:22px}
+  .trace th:nth-child(6){width:100px}
+  .trace th:nth-child(7){width:64px}
+  .footer{flex-direction:column;gap:5px}
+  .footer span:last-child{text-align:left}
+  .actionrow{display:flex;gap:8px;flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body data-screen="ask">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span class="glyph" aria-hidden="true"></span><div><b>GroundTruth</b><span>Proof room</span></div></div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="?screen=ask" data-nav="ask"><span>01</span>Ask</a>
+      <a href="?screen=ingest" data-nav="ingest"><span>02</span>Corpus</a>
+      <a href="?screen=eval" data-nav="eval"><span>03</span>Evaluation</a>
+    </nav>
+    <div class="telemetry"><i></i> API ONLINE <span class="sep">/</span> <span class="hide">10 DOCS / 24 CHUNKS / 384D</span></div>
+  </div>
+  <div class="statusline"><span><b>SESSION 01</b> / 2026-12-04 18:09 UTC / EXTRACTIVE BASELINE</span><span>LOCAL STACK / NO MODEL CALL</span></div>
+</header>
+
+<main id="main">
+  <!-- ASK -->
+  <section class="screen s-ask" aria-labelledby="ask-title">
+    <div class="screen-head">
+      <div>
+        <p class="kicker"><b>01</b> / ASK</p>
+        <h1 id="ask-title">Ask the corpus</h1>
+        <p class="sub">Every sentence is checked against the chunk it cites. A flag means the claim is not supported by its own evidence.</p>
+      </div>
+      <div class="headright"><span class="dot"></span> ALL SUPPORTED <span>·</span> 34 MS <span>·</span> <b>0 FLAGGED</b></div>
+    </div>
+
+    <div class="bento">
+      <section class="panel span7 query" aria-labelledby="query-h">
+        <div class="p-head"><h2 id="query-h">Query</h2><span class="idx"><b>P-01</b></span></div>
+        <label class="sr-only" for="question">Question</label>
+        <textarea id="question" rows="1" spellcheck="false">What does the citation verifier check in each sentence?</textarea>
+        <div class="query-controls">
+          <span class="select"><label for="topk">top-k</label><select id="topk"><option>6</option><option>4</option><option>8</option><option>10</option></select></span>
+          <span class="query-note">24 candidates / 6 kept</span>
+          <button class="btn" type="button">Ask <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 8h9M8.5 4.5L12 8l-3.5 3.5"/></svg></button>
+        </div>
+        <div class="suggest">
+          <span>From the gold set</span>
+          <button type="button">How does RRF combine vector and lexical rankings?</button>
+          <button type="button">What chunk size and overlap does GroundTruth use?</button>
+        </div>
+      </section>
+
+      <section class="panel span5 verifier" aria-labelledby="ver-h">
+        <div class="p-head"><h2 id="ver-h">Verifier</h2><span class="idx"><b>P-02</b> / PASS</span></div>
+        <div class="scoreline"><div class="score-big">1.000<em>faithfulness</em></div><div class="score-cap">2 of 2<br>sentences</div></div>
+        <div class="support" aria-label="2 of 2 sentences supported"><i></i><i></i></div>
+        <div class="verify-rows">
+          <div class="vrow"><span>flagged</span><b class="pass">0</b></div>
+          <div class="vrow"><span>support</span><b>1.000</b></div>
+          <div class="vrow"><span>latency</span><b>34 ms</b></div>
+          <div class="vrow"><span>candidates</span><b>24 → 6</b></div>
+        </div>
+      </section>
+
+      <section class="panel span7" aria-labelledby="ans-h">
+        <div class="p-head"><h2 id="ans-h">Answer, sentence by sentence</h2><span class="idx">2 SENTENCES / 2 CITED</span></div>
+        <div class="answer">
+          <article class="sent active">
+            <span class="n">01</span>
+            <div>
+              <p>A citation verifier checks each answer sentence against the chunk or chunks it cites.<a class="cite" href="#ev-1" aria-label="Citation 1">1</a></p>
+              <div class="meta">SUPPORT 1.000 <span>/ CHUNK 250eef0d / CITED</span></div>
+            </div>
+          </article>
+          <article class="sent">
+            <span class="n">02</span>
+            <div>
+              <p>That is why a citation verifier is a separate component rather than a prompt instruction.<a class="cite" href="#ev-2" aria-label="Citation 2">2</a></p>
+              <div class="meta">SUPPORT 1.000 <span>/ CHUNK 2845b351 / CITED</span></div>
+            </div>
+          </article>
+          <p class="answer-note">Both sentences cite one chunk. No uncited claim was found in this answer.</p>
+        </div>
+      </section>
+
+      <section class="panel span5" aria-labelledby="ev-h">
+        <div class="p-head"><h2 id="ev-h">Evidence</h2><span class="idx">2 CITED / 6 RETRIEVED</span></div>
+        <div class="evidence">
+          <article class="ev active" id="ev-1">
+            <div class="ev-top"><span class="ev-n">01</span><h3>Citation Grounding and Verification</h3><span class="ev-score">0.349</span></div>
+            <p>Citation grounding attaches an evidence identifier to every factual claim in an answer. A citation is not decoration: it is a testable link between a sentence and the passage that is supposed to support it.</p>
+            <code>250eef0d</code>
+          </article>
+          <article class="ev" id="ev-2">
+            <div class="ev-top"><span class="ev-n">02</span><h3>Retrieval-Augmented Generation</h3><span class="ev-score">0.271</span></div>
+            <p>Because RAG keeps the evidence outside the model, a corpus change takes effect after re-ingestion rather than after a training run. Grounding means tying generated claims to retrieved evidence. A grounded system should cite the chunk that supports each sentence.</p>
+            <code>2845b351</code>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel span12" aria-labelledby="trace-h">
+        <div class="p-head"><h2 id="trace-h">Retrieval trace</h2><span class="idx">6 OF 24 / RRF + QUERY COVERAGE</span></div>
+        <div class="trace">
+          <table>
+            <thead><tr><th>#</th><th>Document / section</th><th>Vector</th><th>Lexical</th><th>Fused</th><th>Rerank</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td class="num">1</td><td class="q">Citation Grounding and Verification / Citation Grounding</td><td class="num">0.446</td><td class="num">1.300</td><td><span class="barcell"><span class="bar hot"><i style="width:64%"></i></span><span class="num">.0328</span></span></td><td><span class="barcell"><span class="bar hot"><i style="width:100%"></i></span><span class="num">.3488</span></span></td><td><span class="tag hot">CITED 1</span></td></tr>
+              <tr><td class="num">2</td><td class="q">Retrieval-Augmented Generation / Grounding and its limits</td><td class="num">0.183</td><td class="num">0.400</td><td><span class="barcell"><span class="bar"><i style="width:60%"></i></span><span class="num">.0312</span></span></td><td><span class="barcell"><span class="bar hot"><i style="width:78%"></i></span><span class="num">.2712</span></span></td><td><span class="tag hot">CITED 2</span></td></tr>
+              <tr><td class="num">3</td><td class="q">Citation Grounding and Verification / Designing for review</td><td class="num">0.199</td><td class="num">0.300</td><td><span class="barcell"><span class="bar"><i style="width:61%"></i></span><span class="num">.0313</span></span></td><td><span class="barcell"><span class="bar"><i style="width:61%"></i></span><span class="num">.2113</span></span></td><td><span class="tag">KEPT</span></td></tr>
+              <tr><td class="num">4</td><td class="q">Chunking Strategies for Retrieval / Heading awareness</td><td class="num">0.038</td><td class="num">0.300</td><td><span class="barcell"><span class="bar"><i style="width:58%"></i></span><span class="num">.0299</span></span></td><td><span class="barcell"><span class="bar"><i style="width:60%"></i></span><span class="num">.2099</span></span></td><td><span class="tag">KEPT</span></td></tr>
+              <tr><td class="num">5</td><td class="q">Spring Boot Observability / Structured logs</td><td class="num">0.086</td><td class="num">0.400</td><td><span class="barcell"><span class="bar"><i style="width:60%"></i></span><span class="num">.0308</span></span></td><td><span class="barcell"><span class="bar"><i style="width:43%"></i></span><span class="num">.1508</span></span></td><td><span class="tag">KEPT</span></td></tr>
+              <tr><td class="num">6</td><td class="q">Retrieval-Augmented Generation / RAG versus fine-tuning</td><td class="num">-0.022</td><td class="num">0.200</td><td><span class="barcell"><span class="bar"><i style="width:52%"></i></span><span class="num">.0270</span></span></td><td><span class="barcell"><span class="bar"><i style="width:42%"></i></span><span class="num">.1470</span></span></td><td><span class="tag">KEPT</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div class="footer"><span>GroundTruth / Phase 1 / 10 documents / 24 chunks</span><span>Fused scores are reciprocal rank fusion; rerank is weighted query coverage. Bars are scaled within this run.</span></div>
+  </section>
+
+  <!-- INGEST -->
+  <section class="screen s-ingest" aria-labelledby="ing-title">
+    <div class="screen-head">
+      <div>
+        <p class="kicker"><b>02</b> / CORPUS</p>
+        <h1 id="ing-title">The index</h1>
+        <p class="sub">Ten documents, twenty-four chunks, one hash per file. Re-indexing writes only what changed.</p>
+      </div>
+      <div class="headright"><span class="dot"></span> LAST RUN 15 MS <span>·</span> <b>0 WRITTEN</b> <button class="btn" type="button" style="margin-left:6px">Re-index <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2v3.3h-3.3"/></svg></button></div>
+    </div>
+
+    <div class="bento">
+      <section class="panel span7" aria-labelledby="man-h">
+        <div class="p-head"><h2 id="man-h">Manifest</h2><span class="idx">10 DOCUMENTS / 24 CHUNKS</span></div>
+        <div class="manifest">
+          <div class="doc-row"><span class="n">01</span><span class="t">Chunking Strategies for Retrieval</span><span class="c">3 chunks</span><span class="h">513e119c</span></div>
+          <div class="doc-row"><span class="n">02</span><span class="t">Citation Grounding and Verification</span><span class="c">3 chunks</span><span class="h">96844481</span></div>
+          <div class="doc-row"><span class="n">03</span><span class="t">Docker Compose for a Local RAG Stack</span><span class="c">3 chunks</span><span class="h">6596dfe4</span></div>
+          <div class="doc-row"><span class="n">04</span><span class="t">Hybrid Search and Reciprocal Rank Fusion</span><span class="c">2 chunks</span><span class="h">693cc4f5</span></div>
+          <div class="doc-row"><span class="n">05</span><span class="t">Java 21 Virtual Threads and HTTP</span><span class="c">2 chunks</span><span class="h">971080b8</span></div>
+          <div class="doc-row"><span class="n">06</span><span class="t">PostgreSQL Full-Text Search</span><span class="c">2 chunks</span><span class="h">d0275407</span></div>
+          <div class="doc-row"><span class="n">07</span><span class="t">RAG Evaluation Metrics</span><span class="c">2 chunks</span><span class="h">5b413e5e</span></div>
+          <div class="doc-row"><span class="n">08</span><span class="t">Retrieval-Augmented Generation</span><span class="c">3 chunks</span><span class="h">5e568976</span></div>
+          <div class="doc-row"><span class="n">09</span><span class="t">Spring Boot Observability</span><span class="c">2 chunks</span><span class="h">aa59c6f1</span></div>
+          <div class="doc-row"><span class="n">10</span><span class="t">Vector Search with pgvector</span><span class="c">2 chunks</span><span class="h">bf7e53ed</span></div>
+        </div>
+      </section>
+
+      <section class="panel span5" aria-labelledby="run-h">
+        <div class="p-head"><h2 id="run-h">Run 03</h2><span class="idx">2026-12-04 18:09:15 UTC</span></div>
+        <div class="runstats">
+          <div class="rs"><b>10</b><span>documents</span><small>all CC0-1.0</small></div>
+          <div class="rs"><b>24</b><span>chunks</span><small>heading aware</small></div>
+          <div class="rs"><b>384</b><span>dimensions</span><small>local-hash-384</small></div>
+          <div class="rs"><b>15<em>ms</em></b><span>duration</span><small>run 3 of 3</small></div>
+        </div>
+        <div class="side-copy" style="margin-top:12px">
+          <p>0 inserted, 0 updated, 10 skipped. The first run wrote 10 documents and 24 chunks in 1,620 ms; every run after that costs one hash per file.</p>
+          <p>Embedding: local hash by default, or any OpenAI-compatible <code>/v1/embeddings</code> endpoint.</p>
+        </div>
+        <div class="runhist">
+          <div class="rh"><span>03</span><span>18:09:15</span><span>10 skipped</span><span>15 ms</span></div>
+          <div class="rh"><span>02</span><span>18:09:02</span><span>10 skipped</span><span>16 ms</span></div>
+          <div class="rh"><span>01</span><span>18:08:58</span><span>24 written</span><span>1,620 ms</span></div>
+        </div>
+      </section>
+
+      <section class="panel span12" aria-labelledby="chart-h">
+        <div class="p-head"><h2 id="chart-h">Chunks per document</h2><span class="idx">3 CHUNKS = AMBER / 2 CHUNKS = GREY</span></div>
+        <div class="chart" role="img" aria-label="Chunk count per document: three documents have three chunks and seven have two">
+          <div class="cbar hot"><i style="height:100%"></i><span>01</span></div>
+          <div class="cbar hot"><i style="height:100%"></i><span>02</span></div>
+          <div class="cbar hot"><i style="height:100%"></i><span>03</span></div>
+          <div class="cbar"><i style="height:66%"></i><span>04</span></div>
+          <div class="cbar"><i style="height:66%"></i><span>05</span></div>
+          <div class="cbar"><i style="height:66%"></i><span>06</span></div>
+          <div class="cbar"><i style="height:66%"></i><span>07</span></div>
+          <div class="cbar hot"><i style="height:100%"></i><span>08</span></div>
+          <div class="cbar"><i style="height:66%"></i><span>09</span></div>
+          <div class="cbar"><i style="height:66%"></i><span>10</span></div>
+        </div>
+        <div class="chart-foot"><span>01 Chunking / 02 Citation / 03 Compose / 04 RRF / 05 Threads / 06 FTS / 07 Metrics / 08 RAG / 09 Observability / 10 pgvector</span><span>24 chunks</span></div>
+      </section>
+    </div>
+    <div class="footer"><span>Ingest runs are append-only: 3 recorded</span><span>The first run is the baseline; later runs prove idempotence.</span></div>
+  </section>
+
+  <!-- EVAL -->
+  <section class="screen s-eval" aria-labelledby="eval-title">
+    <div class="screen-head">
+      <div>
+        <p class="kicker"><b>03</b> / EVALUATION</p>
+        <h1 id="eval-title">Gold set / run 01fe9756</h1>
+        <p class="sub">Twenty fixed questions, four checks each. The same harness runs after every change, and the misses stay visible.</p>
+      </div>
+      <div class="headright"><span class="dot"></span> 20 QUESTIONS <span>·</span> TOP-K 6 <span>·</span> <b>1 RUN</b> <button class="btn" type="button" style="margin-left:6px">Run <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 2l9 6-9 6V2z"/></svg></button></div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric"><b>100<em>%</em></b><span>retrieval recall</span><small>@6, document level</small></div>
+      <div class="metric hot"><b>95<em>%</em></b><span>citation recall</span><small>19 of 20</small></div>
+      <div class="metric"><b>100<em>%</em></b><span>faithfulness</span><small>sentence support</small></div>
+      <div class="metric"><b>90<em>%</em></b><span>expected term</span><small>2 missed</small></div>
+      <div class="metric"><b>28.6<em>ms</em></b><span>mean latency</span><small>retrieve + answer + verify</small></div>
+    </div>
+
+    <div class="bento">
+      <section class="panel span7" aria-labelledby="mat-h">
+        <div class="p-head"><h2 id="mat-h">Matrix / 20 questions × 4 checks</h2><span class="idx">RET / CITE / TERM / FAITH</span></div>
+        <div class="matrix">
+          <div class="mrow"><span class="n">01</span><span class="q">What two components does retrieval-augmented generation combine?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">02</span><span class="q">How does RAG differ from fine-tuning?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">03</span><span class="q">Which index does pgvector use for approximate nearest neighbour search?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">04</span><span class="q">What does the pgvector operator &lt;=&gt; compute?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">05</span><span class="q">What does a citation verifier check each answer sentence against?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">06</span><span class="q">How is faithfulness defined in this system?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">07</span><span class="q">What formula does reciprocal rank fusion use?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">08</span><span class="q">Why is reciprocal rank fusion used instead of adding raw scores?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">09</span><span class="q">Which endpoint does Prometheus scrape in Spring Boot?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">10</span><span class="q">What is Micrometer in Spring Boot?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow miss"><span class="n">11</span><span class="q">Which index type speeds up PostgreSQL full-text search?</span><span class="cell p"></span><span class="cell p"></span><span class="cell f"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">12</span><span class="q">What does ts_rank_cd measure?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">13</span><span class="q">What chunk size and overlap does GroundTruth use as a starting point?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">14</span><span class="q">Why is overlap used between chunks?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow miss"><span class="n">15</span><span class="q">What does retrieval recall at k measure?</span><span class="cell p"></span><span class="cell f"></span><span class="cell f"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">16</span><span class="q">Why keep a fixed gold set?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">17</span><span class="q">How does Docker Compose wait for PostgreSQL to be ready?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">18</span><span class="q">What is the purpose of a named volume in Compose?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">19</span><span class="q">What are virtual threads in Java 21?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+          <div class="mrow"><span class="n">20</span><span class="q">Should virtual threads be pooled?</span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span><span class="cell p"></span></div>
+        </div>
+        <div class="mlegend"><span><i class="p"></i> pass</span><span><i class="f"></i> fail</span><span>RET = supporting document in top-k</span><span>CITE = cites a gold document</span><span>TERM = gold term present</span><span>FAITH = all sentences supported</span></div>
+      </section>
+
+      <section class="panel span5" aria-labelledby="miss-h">
+        <div class="p-head"><h2 id="miss-h">Misses and limits</h2><span class="idx">2 OF 20</span></div>
+        <div class="miss-item"><b>11 / TERM</b>The answer did not contain the gold term for the GIN index question.</div>
+        <div class="miss-item"><b>15 / CITE + TERM</b>The retrieval was right, but the answer cited no gold document and missed its term.</div>
+        <div class="side-copy" style="margin-top:12px">
+          <p>Recall is document-level: a hit means any chunk from a gold document reached the top-k, not that the sentence was retrieved. The verifier is lexical, not an NLI model. The extractive answerer makes faithfulness high by construction.</p>
+        </div>
+        <div class="checks">
+          <div class="chk"><span>RET</span><i><b style="width:100%"></b></i><em>20/20</em></div>
+          <div class="chk"><span>CITE</span><i><b style="width:95%"></b></i><em>19/20</em></div>
+          <div class="chk"><span>TERM</span><i><b style="width:90%"></b></i><em>18/20</em></div>
+          <div class="chk"><span>FAITH</span><i><b style="width:100%"></b></i><em>20/20</em></div>
+        </div>
+        <dl class="runfacts">
+          <dt>run</dt><dd>01fe9756</dd>
+          <dt>generated</dt><dd>2026-12-04 18:09 UTC</dd>
+          <dt>questions</dt><dd>20</dd>
+          <dt>top-k</dt><dd>6</dd>
+          <dt>corpus</dt><dd>10 docs / 24 chunks</dd>
+          <dt>runs recorded</dt><dd>1</dd>
+        </dl>
+        <a class="download" href="/api/eval/01fe9756/report">Download Markdown report <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v8M4.5 6.5L8 10l3.5-3.5M3 13h10"/></svg></a>
+      </section>
+    </div>
+    <div class="footer"><span>A regression harness, not a public benchmark</span><span>Both misses are in the Markdown report and on this page. The report states the same limits on its first page.</span></div>
+  </section>
+</main>
+<script>
+(function(){
+  var screen = new URLSearchParams(location.search).get("screen") || "ask";
+  if (!["ask","ingest","eval"].includes(screen)) screen = "ask";
+  document.body.dataset.screen = screen;
+  document.querySelectorAll("[data-nav]").forEach(function(a){
+    a.classList.toggle("current", a.dataset.nav === screen);
+  });
+  document.title = "GroundTruth: Proof Room / " + ({ask:"Ask",ingest:"Corpus",eval:"Evaluation"}[screen]);
+})();
+</script>
+</body>
+</html>

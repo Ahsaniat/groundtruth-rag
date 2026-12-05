@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GroundTruth: three directions</title>
+<style>
+@font-face{font-family:Geist;src:url("mockups/fonts/geist-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:Geist;src:url("mockups/fonts/geist-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:Geist;src:url("mockups/fonts/geist-600.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Geist Mono";src:url("mockups/fonts/geist-mono-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:Bricolage;src:url("mockups/fonts/bricolage-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:Bricolage;src:url("mockups/fonts/bricolage-600.woff2") format("woff2");font-weight:600}
+@font-face{font-family:"Space Grotesk";src:url("mockups/fonts/space-grotesk-400.woff2") format("woff2");font-weight:400}
+@font-face{font-family:"Space Grotesk";src:url("mockups/fonts/space-grotesk-500.woff2") format("woff2");font-weight:500}
+@font-face{font-family:"IBM Plex Mono";src:url("mockups/fonts/plex-mono-400.woff2") format("woff2");font-weight:400}
+
+*{box-sizing:border-box}
+body{margin:0;background:#deddd8;font-family:Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.board{width:1560px;padding:38px 42px 30px;margin:0 0 24px}
+.board.a{background:#f4f3ee;color:#1b1c18}
+.board.b{background:#efe7d7;color:#211d17}
+.board.c{background:#171a18;color:#ece9df}
+.b-top{display:flex;align-items:flex-start;justify-content:space-between;gap:30px;padding-bottom:18px;border-bottom:1px solid currentColor}
+.b-kicker{font-family:"Geist Mono",monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;opacity:.62;margin:0 0 8px}
+.b-title{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.b-title h1{margin:0;font-size:46px;font-weight:600;letter-spacing:-.05em;line-height:1}
+.b-title span{font-family:"Geist Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.62}
+.b-mood{margin:9px 0 0;font-size:15px;line-height:1.5;max-width:82ch;opacity:.72}
+.b-tag{font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid currentColor;padding:5px 9px;white-space:nowrap;opacity:.7}
+.b-body{display:grid;grid-template-columns:410px 1fr 294px;gap:30px;padding-top:22px;align-items:start}
+.b-meta{display:grid;gap:18px}
+.b-block h3{margin:0 0 7px;font-family:"Geist Mono",monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;opacity:.56;font-weight:400}
+.b-block p{margin:0;font-size:12.5px;line-height:1.55;opacity:.82}
+.dials{display:grid;grid-template-columns:1fr auto;gap:4px 12px;font-family:"Geist Mono",monospace;font-size:10px;opacity:.8}
+.dials dt{opacity:.62}
+.dials dd{margin:0;text-align:right}
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.sw{height:30px;border:1px solid rgba(0,0,0,.14)}
+.sw.dark{border-color:rgba(255,255,255,.16)}
+.hex{display:flex;justify-content:space-between;gap:2px;margin-top:4px;font-family:"Geist Mono",monospace;font-size:7px;letter-spacing:.02em;opacity:.62}
+.typeface{font-size:13px;line-height:1.5;opacity:.85}
+.typeface b{font-weight:500}
+.cost{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-family:"Geist Mono",monospace;font-size:10px;opacity:.8}
+.cost dt{opacity:.62}
+.cost dd{margin:0;text-align:right}
+.b-shot{display:grid;gap:7px}
+.frame{border:1px solid rgba(0,0,0,.18);background:#fff;overflow:hidden}
+.board.c .frame{border-color:#3b423c;background:#111}
+.frame img{display:block;width:100%;object-fit:cover;object-position:top}
+.desk img{height:570px}
+.frame-cap{display:flex;justify-content:space-between;gap:10px;font-family:"Geist Mono",monospace;font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.duo .frame img{height:128px}
+.b-mobile{display:grid;gap:10px}
+.b-mobile .frame img{height:604px;object-position:top}
+.b-mobile .frame{width:100%;max-width:294px}
+.b-note{font-family:"Geist Mono",monospace;font-size:8.5px;line-height:1.6;opacity:.56}
+.b-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:22px;padding-top:10px;border-top:1px solid currentColor;font-family:"Geist Mono",monospace;font-size:8.5px;letter-spacing:.04em;opacity:.62}
+.rec{font-size:11px;line-height:1.5;opacity:.82}
+.rec b{font-weight:600}
+</style>
+</head>
+<body>
+
+<!-- A -->
+<section class="board a" id="board-a">
+  <div class="b-top">
+    <div>
+      <p class="b-kicker">Direction A / Restrained</p>
+      <div class="b-title"><h1>Ledger</h1><span>Dashboard / cockpit</span></div>
+      <p class="b-mood">A research notebook on a clean steel bench: warm paper, hard 1px rules, and every claim sitting next to the evidence that supports it.</p>
+    </div>
+    <span class="b-tag">Recommended base</span>
+  </div>
+  <div class="b-body">
+    <div class="b-meta">
+      <div class="b-block"><h3>Dials</h3><dl class="dials"><dt>variance</dt><dd>3</dd><dt>motion</dt><dd>2</dd><dt>density</dt><dd>6</dd><dt>creativity</dt><dd>4</dd></dl></div>
+      <div class="b-block"><h3>Palette</h3>
+        <div class="pal">
+          <div><div class="sw" style="background:#f4f3ee"></div><div class="hex"><span>paper</span></div></div>
+          <div><div class="sw" style="background:#fcfbf7"></div><div class="hex"><span>sheet</span></div></div>
+          <div><div class="sw" style="background:#1b1c18"></div><div class="hex"><span>ink</span></div></div>
+          <div><div class="sw" style="background:#2e5d4d"></div><div class="hex"><span>accent</span></div></div>
+          <div><div class="sw" style="background:#d9d7ce"></div><div class="hex"><span>line</span></div></div>
+          <div><div class="sw" style="background:#a43b2c"></div><div class="hex"><span>flag</span></div></div>
+        </div>
+        <div class="hex" style="margin-top:5px;display:block">#F4F3EE / #FCFBF7 / #1B1C18 / #2E5D4D / #D9D7CE / #A43B2C</div>
+      </div>
+      <div class="b-block"><h3>Type</h3><p class="typeface"><b>Geist</b> 400 / 500 / 600 for display and body; <b>Geist Mono</b> 400 / 500 for every number, chunk id and label. One scale, hierarchy by weight and rule.</p></div>
+      <div class="b-block"><h3>Build cost / risk</h3><dl class="cost"><dt>effort</dt><dd>~2.5 days</dd><dt>new parts</dt><dd>table, rail, trace</dd><dt>risk</dt><dd>low</dd></dl><p style="margin-top:7px">The safe direction. The risk is being too quiet for a launch story; it is not a risk in daily use.</p></div>
+      <div class="b-block"><h3>Why it fits</h3><p>Engineers auditing retrieval want one record per claim and one record per document. The ledger puts the sentence, its citation and its verifier score on the same line, so the proof is read, not hunted for.</p></div>
+    </div>
+
+    <div class="b-shot desk">
+      <div class="frame"><img src="mockups/shots/a-ledger-ask-1440.png" alt="Direction A, Ledger, ask screen at 1440"></div>
+      <div class="frame-cap"><span>Ask / 1440</span><span>Answer left, evidence right, trace below</span></div>
+      <div class="duo">
+        <div><div class="frame"><img src="mockups/shots/a-ledger-ingest-1440.png" alt="Direction A, corpus screen"></div><div class="frame-cap"><span>Corpus</span></div></div>
+        <div><div class="frame"><img src="mockups/shots/a-ledger-eval-1440.png" alt="Direction A, evaluation screen"></div><div class="frame-cap"><span>Evaluation</span></div></div>
+      </div>
+    </div>
+
+    <div class="b-mobile">
+      <div class="frame"><img src="mockups/shots/a-ledger-ask-360.png" alt="Direction A, ask screen at 390"></div>
+      <div class="frame-cap"><span>Ask / 360</span><span>One column</span></div>
+      <div class="b-note">Signature: a 1px receipt rule draws under each verified sentence, then stops at the evidence panel. Reduced motion: no draw, state only.</div>
+    </div>
+  </div>
+  <div class="b-foot"><span>Full screens: design/mockups/a-ledger.html?screen=ask / ingest / eval</span><span>Real data from the running stack: 10 docs, 24 chunks, 34 ms, 2 citations</span></div>
+</section>
+
+<!-- B -->
+<section class="board b" id="board-b">
+  <div class="b-top">
+    <div>
+      <p class="b-kicker">Direction B / Editorial</p>
+      <div class="b-title"><h1>Field Notes</h1><span>Editorial / product</span></div>
+      <p class="b-mood">A printed field notebook for evidence: sand paper, a persimmon marker, and a question set large enough to read like a headline.</p>
+    </div>
+    <span class="b-tag">Taste risk</span>
+  </div>
+  <div class="b-body">
+    <div class="b-meta">
+      <div class="b-block"><h3>Dials</h3><dl class="dials"><dt>variance</dt><dd>7</dd><dt>motion</dt><dd>4</dd><dt>density</dt><dd>4</dd><dt>creativity</dt><dd>8</dd></dl></div>
+      <div class="b-block"><h3>Palette</h3>
+        <div class="pal">
+          <div><div class="sw" style="background:#efe7d7"></div><div class="hex"><span>field</span></div></div>
+          <div><div class="sw" style="background:#faf5ea"></div><div class="hex"><span>paper</span></div></div>
+          <div><div class="sw" style="background:#211d17"></div><div class="hex"><span>ink</span></div></div>
+          <div><div class="sw" style="background:#b5431f"></div><div class="hex"><span>accent</span></div></div>
+          <div><div class="sw" style="background:#d5c8b2"></div><div class="hex"><span>line</span></div></div>
+          <div><div class="sw" style="background:#3f5d3a"></div><div class="hex"><span>pass</span></div></div>
+        </div>
+        <div class="hex" style="margin-top:5px;display:block">#EFE7D7 / #FAF5EA / #211D17 / #B5431F / #D5C8B2 / #3F5D3A</div>
+      </div>
+      <div class="b-block"><h3>Type</h3><p class="typeface"><b>Bricolage Grotesque</b> 500 / 600 for the question and section heads; <b>Geist</b> for body; <b>Geist Mono</b> for annotations. No serif, so the dashboard rule holds.</p></div>
+      <div class="b-block"><h3>Build cost / risk</h3><dl class="cost"><dt>effort</dt><dd>~4 days</dd><dt>new parts</dt><dd>margin column, type system</dd><dt>risk</dt><dd>medium</dd></dl><p style="margin-top:7px">The taste risk. Large type and a margin column need careful responsive rules, and the big question is slower to scan in daily use.</p></div>
+      <div class="b-block"><h3>Why it fits</h3><p>The product's argument is editorial: a claim, its source, and a verdict. Setting the question as a headline and the verifier as a margin note makes that argument visible on first load, and gives the project a voice the current dashboard lacks.</p></div>
+    </div>
+
+    <div class="b-shot desk">
+      <div class="frame"><img src="mockups/shots/b-field-notes-ask-1440.png" alt="Direction B, Field Notes, ask screen at 1440"></div>
+      <div class="frame-cap"><span>Ask / 1440</span><span>Question as headline, verifier in the margin</span></div>
+      <div class="duo">
+        <div><div class="frame"><img src="mockups/shots/b-field-notes-ingest-1440.png" alt="Direction B, corpus screen"></div><div class="frame-cap"><span>Corpus</span></div></div>
+        <div><div class="frame"><img src="mockups/shots/b-field-notes-eval-1440.png" alt="Direction B, evaluation screen"></div><div class="frame-cap"><span>Evaluation</span></div></div>
+      </div>
+    </div>
+
+    <div class="b-mobile">
+      <div class="frame"><img src="mockups/shots/b-field-notes-ask-360.png" alt="Direction B, ask screen at 390"></div>
+      <div class="frame-cap"><span>Ask / 360</span><span>Margin notes fold in</span></div>
+      <div class="b-note">Signature: the answer sets sentence by sentence; each citation numeral rises 4px and its margin note follows. Reduced motion: both appear at once.</div>
+    </div>
+  </div>
+  <div class="b-foot"><span>Full screens: design/mockups/b-field-notes.html?screen=ask / ingest / eval</span><span>Real data; no invented quotes, reviews or customers</span></div>
+</section>
+
+<!-- C -->
+<section class="board c" id="board-c">
+  <div class="b-top">
+    <div>
+      <p class="b-kicker">Direction C / Experimental</p>
+      <div class="b-title"><h1>Proof Room</h1><span>Instrument / cockpit</span></div>
+      <p class="b-mood">An instrument room at night: graphite panels, bone type, and one amber beam that points from a claim to the exact passage behind it.</p>
+    </div>
+    <span class="b-tag">Build risk</span>
+  </div>
+  <div class="b-body">
+    <div class="b-meta">
+      <div class="b-block"><h3>Dials</h3><dl class="dials"><dt>variance</dt><dd>9</dd><dt>motion</dt><dd>6</dd><dt>density</dt><dd>8</dd><dt>creativity</dt><dd>9</dd></dl></div>
+      <div class="b-block"><h3>Palette</h3>
+        <div class="pal">
+          <div><div class="sw dark" style="background:#171a18"></div><div class="hex"><span>ground</span></div></div>
+          <div><div class="sw dark" style="background:#1f2320"></div><div class="hex"><span>panel</span></div></div>
+          <div><div class="sw dark" style="background:#ece9df"></div><div class="hex"><span>ink</span></div></div>
+          <div><div class="sw dark" style="background:#d8a24a"></div><div class="hex"><span>accent</span></div></div>
+          <div><div class="sw dark" style="background:#343a35"></div><div class="hex"><span>line</span></div></div>
+          <div><div class="sw dark" style="background:#8fb98a"></div><div class="hex"><span>pass</span></div></div>
+        </div>
+        <div class="hex" style="margin-top:5px;display:block;opacity:.5">#171A18 / #1F2320 / #ECE9DF / #D8A24A / #343A35 / #8FB98A</div>
+      </div>
+      <div class="b-block"><h3>Type</h3><p class="typeface"><b>Space Grotesk</b> 400 / 500 for interface and display; <b>IBM Plex Mono</b> 400 / 500 for every score, hash and label. One family, one mono; hierarchy by scale.</p></div>
+      <div class="b-block"><h3>Build cost / risk</h3><dl class="cost"><dt>effort</dt><dd>~6 days</dd><dt>new parts</dt><dd>bento, matrix, trace bars</dd><dt>risk</dt><dd>high</dd></dl><p style="margin-top:7px">The build risk. Dense panels, a custom matrix and the mobile trace take longer, and a dark instrument can slide back into generic AI dark if the amber and rules are not exact.</p></div>
+      <div class="b-block"><h3>Why it fits</h3><p>The verifier is the product. This direction makes the proof path the interface: score, support bar, cited rows and a trace that shows which of the 24 candidates became evidence. It is the strongest demo, and the most work to keep usable at 360.</p></div>
+    </div>
+
+    <div class="b-shot desk">
+      <div class="frame"><img src="mockups/shots/c-proof-room-ask-1440.png" alt="Direction C, Proof Room, ask screen at 1440"></div>
+      <div class="frame-cap"><span>Ask / 1440</span><span>Verifier, answer and evidence in one bento</span></div>
+      <div class="duo">
+        <div><div class="frame"><img src="mockups/shots/c-proof-room-ingest-1440.png" alt="Direction C, corpus screen"></div><div class="frame-cap"><span>Corpus</span></div></div>
+        <div><div class="frame"><img src="mockups/shots/c-proof-room-eval-1440.png" alt="Direction C, evaluation screen"></div><div class="frame-cap"><span>Evaluation</span></div></div>
+      </div>
+    </div>
+
+    <div class="b-mobile">
+      <div class="frame"><img src="mockups/shots/c-proof-room-ask-360.png" alt="Direction C, ask screen at 390"></div>
+      <div class="frame-cap"><span>Ask / 360</span><span>Panels stack, trace keeps rerank</span></div>
+      <div class="b-note">Signature: the amber beam marks the active sentence and its evidence at once. Reduced motion: the active state is static, no sweep.</div>
+    </div>
+  </div>
+  <div class="b-foot"><span>Full screens: design/mockups/c-proof-room.html?screen=ask / ingest / eval</span><span>Flat graphite and amber; no glow, no gradient, no cyan</span></div>
+</section>
+
+</body>
+</html>
